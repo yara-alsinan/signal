@@ -16,7 +16,7 @@ The static site is in `docs/`; GitHub Pages publishes `main` → `/docs`. Its `d
 
 ## Final video (3:45)
 
-[Watch or download the final video](https://github.com/yara-alsinan/signal/raw/refs/heads/main/video/Signal-Final.mp4) · [Video file](video/Signal-Final.mp4) · [Transcript](video/Signal-Final-Transcript.txt) · [English subtitles](video/Signal-Final.srt)
+[Watch the final video on YouTube](https://youtu.be/uNXKYzOxLrs) · [Video file](video/Signal-Final.mp4) · [Transcript](video/Signal-Final-Transcript.txt) · [English subtitles](video/Signal-Final.srt)
 
 The final walkthrough uses disclosed synthetic narration, implementation excerpts and actual screenshots of saved live results. It demonstrates a supported explanation, an honest unknown and persistent history. It reports development evaluation with its scope and limitations, including remaining interpretation errors and blocked automated SEC access. It is a narrated screenshot walkthrough, not a new live screen recording. The demonstrated implementation is commit `4d2c474`; the public GitHub Pages demo was added afterward as a separate presentation of recorded results.
 
