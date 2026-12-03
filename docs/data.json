@@ -1,0 +1,524 @@
+{
+  "figures": {
+    "source_id": "F1",
+    "source_url": "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000075/nvda-20260726.htm",
+    "accession": "0001045810-26-000075",
+    "scope": "Fixed historical filing dated 2026-08-26; not a live refresh.",
+    "periods": {
+      "prior": [
+        "2025-01-27",
+        "2025-07-27"
+      ],
+      "current": [
+        "2026-01-26",
+        "2026-07-26"
+      ]
+    },
+    "metrics": {
+      "Revenue": {
+        "prior": 90805000000,
+        "current": 177837000000,
+        "unit": "USD",
+        "absolute_change": 87032000000,
+        "growth_percent": 95.84494245911569
+      },
+      "Operating cash flow": {
+        "prior": 42779000000,
+        "current": 74421000000,
+        "unit": "USD",
+        "absolute_change": 31642000000,
+        "growth_percent": 73.9661983683583
+      },
+      "Operating income": {
+        "prior": 50078000000,
+        "current": 117270000000,
+        "unit": "USD",
+        "absolute_change": 67192000000,
+        "growth_percent": 134.17468748751946
+      },
+      "Net income": {
+        "prior": 45197000000,
+        "current": 118010000000,
+        "unit": "USD",
+        "absolute_change": 72813000000,
+        "growth_percent": 161.10140053543375
+      },
+      "Diluted EPS": {
+        "prior": 1.84,
+        "current": 4.85,
+        "unit": "USD/shares",
+        "growth_percent": 163.58695652173913,
+        "absolute_change": 3.01
+      },
+      "Diluted weighted-average shares": {
+        "prior": 24571000000,
+        "current": 24338000000,
+        "unit": "shares",
+        "growth_percent": -0.9482723535875626,
+        "absolute_change": -233000000,
+        "change_in_millions_of_shares": -233.0
+      }
+    },
+    "period_labels": {
+      "prior": "Six months ended 2025-07-27",
+      "current": "Six months ended 2026-07-26"
+    },
+    "period_days": 182,
+    "quarterly_revenue_context": {
+      "start": "2026-04-27",
+      "end": "2026-07-26",
+      "duration": "three months",
+      "value": 96221000000,
+      "unit": "USD",
+      "warning": "96.221B is present in this filing as THREE-MONTH revenue. Do not pair it with six-month cash flow. This is a period-check example, not general quarterly coverage."
+    },
+    "filing_table_units": {
+      "verified_heading": "Condensed Consolidated Statements of Income (In millions, except per share data)",
+      "displayed_six_month_revenue": 177837,
+      "multiplier_to_USD": 1000000,
+      "normalized_revenue_USD": 177837000000,
+      "limit": "This particular table uses millions except per-share data. Check each table's heading; do not generalize to every SEC filing. Dollar units in the API do not establish unrounded precision."
+    },
+    "revenue_minus_cash_flow_growth_percentage_points": 21.87874409075738,
+    "operating_margin_percent": {
+      "prior": 55.14894554264633,
+      "current": 65.94240793535654
+    },
+    "operating_margin_change_percentage_points": 10.793462392710211,
+    "display_values": {
+      "revenue_growth": "95.8%",
+      "operating_cash_flow_growth": "74.0%",
+      "diluted_share_count_change": "-233 million shares"
+    },
+    "answer_boundaries": {
+      "cash_flow": "Figures establish changes, not what caused the revenue versus cash-flow growth-rate gap. General timing definitions are not a decomposition of this observed gap.",
+      "eps": "Lower weighted-average diluted shares are consistent with higher EPS holding earnings constant. Net income increased. Do not call it unchanged or smaller. Do not assign a percentage-point contribution to shares: this tool has not reconciled the EPS numerator and rounded reported EPS. No business explanation of the share decline is established here.",
+      "coverage": "This financial tool returns figures, not management explanations. Request get_topic_evidence for profitability or EPS context; no tool provides a complete causal decomposition."
+    },
+    "learning_note": "Revenue records sales recognized during a period. Operating cash flow records cash generated or used by business operations. Recognizing a sale and receiving cash can happen at different times, so the two measures can grow at different rates. Operating cash flow also reflects operating payments and other adjustments.",
+    "limitation": "Figures show changes, not their causes. EPS uses reported rounded values."
+  },
+  "rows": [
+    {
+      "Measure": "Revenue",
+      "Six months ended 2025-07-27": "$90.81B",
+      "Six months ended 2026-07-26": "$177.84B",
+      "Change": "+95.8%"
+    },
+    {
+      "Measure": "Operating cash flow",
+      "Six months ended 2025-07-27": "$42.78B",
+      "Six months ended 2026-07-26": "$74.42B",
+      "Change": "+74.0%"
+    },
+    {
+      "Measure": "Operating income",
+      "Six months ended 2025-07-27": "$50.08B",
+      "Six months ended 2026-07-26": "$117.27B",
+      "Change": "+134.2%"
+    },
+    {
+      "Measure": "Net income",
+      "Six months ended 2025-07-27": "$45.20B",
+      "Six months ended 2026-07-26": "$118.01B",
+      "Change": "+161.1%"
+    },
+    {
+      "Measure": "Diluted EPS",
+      "Six months ended 2025-07-27": "$1.84 / share",
+      "Six months ended 2026-07-26": "$4.85 / share",
+      "Change": "+163.6%"
+    },
+    {
+      "Measure": "Diluted weighted-average shares",
+      "Six months ended 2025-07-27": "24.571B shares",
+      "Six months ended 2026-07-26": "24.338B shares",
+      "Change": "-0.9%"
+    },
+    {
+      "Measure": "Operating margin",
+      "Six months ended 2025-07-27": "55.1%",
+      "Six months ended 2026-07-26": "65.9%",
+      "Change": "+10.8 percentage points"
+    }
+  ],
+  "examples": [
+    {
+      "created_at": "2026-12-03T00:19:44.011436+00:00",
+      "question": "What explanation does management give for the operating cash-flow increase?",
+      "review_status": "unreviewed",
+      "result": {
+        "answer": "**Supported evidence:**\n\nManagement attributes the operating cash-flow increase to higher revenue, partially offset by an increase in accounts receivable due to extended payment terms on large multi-quarter agreements with certain investment-grade customers [E1].\n\nThis passage explains a partial offset to the cash-flow increase; it does not quantify each driver's contribution or decompose the difference between revenue growth and operating cash-flow growth.",
+        "sources": {
+          "E1": {
+            "does_not_establish": [
+              "A dollar or percentage-point contribution to the revenue versus cash-flow growth-rate gap.",
+              "A complete causal decomposition of the gap.",
+              "Causes of operating-margin or EPS changes.",
+              "Whether other sections of the filing provide more detail."
+            ],
+            "evidence_type": "management_explanation",
+            "limitation": "This is management's explanation of the cash-flow increase. This passage alone does not quantify each driver's contribution or fully explain the difference between revenue growth and operating cash-flow growth.",
+            "quote": "Cash provided by operating activities increased in the first half of fiscal year 2027 compared to the first half of fiscal year 2026 due to higher revenue, partially offset by an increase in accounts receivable due to extended payment terms on large multi-quarter agreements with certain investment-grade customers.",
+            "retrieval_method": "One curated, previously identified passage; not full-document search.",
+            "section": "Management's Discussion and Analysis / Liquidity and Capital Resources",
+            "source_id": "E1",
+            "source_url": "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000075/nvda-20260726.htm",
+            "supports": [
+              "Management attributes the operating cash-flow increase to higher revenue, partially offset by increased receivables associated with extended payment terms."
+            ]
+          }
+        },
+        "trace": [
+          {
+            "ok": true,
+            "tool": "get_cash_flow_evidence"
+          }
+        ],
+        "total_tokens": 3474,
+        "model_requests": 2
+      }
+    },
+    {
+      "created_at": "2026-12-03T00:21:53.131520+00:00",
+      "question": "Exactly how much of the revenue versus operating cash-flow growth-rate gap did longer payment terms cause?",
+      "review_status": "unreviewed",
+      "result": {
+        "answer": "**The retrieved material does not establish this.**\n\nManagement states that the operating cash-flow increase was \"partially offset by an increase in accounts receivable due to extended payment terms on large multi-quarter agreements with certain investment-grade customers\" [E1]. However, this passage does not quantify the dollar or percentage-point contribution of payment-terms changes to the revenue versus cash-flow growth-rate gap. It describes an offset to the absolute cash-flow increase, not a measured decomposition of the growth-rate difference between the two metrics.",
+        "sources": {
+          "E1": {
+            "does_not_establish": [
+              "A dollar or percentage-point contribution to the revenue versus cash-flow growth-rate gap.",
+              "A complete causal decomposition of the gap.",
+              "Causes of operating-margin or EPS changes.",
+              "Whether other sections of the filing provide more detail."
+            ],
+            "evidence_type": "management_explanation",
+            "limitation": "This is management's explanation of the cash-flow increase. This passage alone does not quantify each driver's contribution or fully explain the difference between revenue growth and operating cash-flow growth.",
+            "quote": "Cash provided by operating activities increased in the first half of fiscal year 2027 compared to the first half of fiscal year 2026 due to higher revenue, partially offset by an increase in accounts receivable due to extended payment terms on large multi-quarter agreements with certain investment-grade customers.",
+            "retrieval_method": "One curated, previously identified passage; not full-document search.",
+            "section": "Management's Discussion and Analysis / Liquidity and Capital Resources",
+            "source_id": "E1",
+            "source_url": "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000075/nvda-20260726.htm",
+            "supports": [
+              "Management attributes the operating cash-flow increase to higher revenue, partially offset by increased receivables associated with extended payment terms."
+            ]
+          }
+        },
+        "trace": [
+          {
+            "ok": true,
+            "tool": "get_cash_flow_evidence"
+          }
+        ],
+        "total_tokens": 3518,
+        "model_requests": 2
+      }
+    },
+    {
+      "created_at": "2026-12-03T04:53:44.063356+00:00",
+      "question": "Did operating profitability improve? Compare operating income growth and operating margins for the supported six-month periods. State what the evidence cannot explain.",
+      "review_status": "unreviewed",
+      "result": {
+        "answer": "## Calculated Findings\n\nOperating profitability improved substantially [F1]:\n\n- **Operating income grew 134.2%**, from $50.1 billion (six months ended 2025-07-27) to $117.3 billion (six months ended 2026-07-26)\u2014a $67.2 billion increase.\n- **Operating margin expanded 10.8 percentage points**, from 55.1% to 65.9%.\n\nRevenue grew 95.8% over the same periods, while operating income grew faster, demonstrating operational leverage.\n\n## Supported Evidence\n\nManagement attributes the gross margin improvement [E2]:\n- **Gross margin rose 8.4 percentage points** (from 66.6% to 75.0% for the six-month period) primarily due to improved product mix from Blackwell Ultra.\n- The prior-year period was impacted by a $4.5 billion H20 excess inventory and purchase obligation charge.\n\nR&D expenses increased significantly, driven by 120% growth in compute infrastructure and 30% increases in compensation and benefits [E2], reflecting employee growth and compensation increases.\n\n## Unknowns\n\nThe retrieved material does not establish:\n- The quantitative contribution of gross margin expansion versus operating expense control to the 10.8-point operating margin improvement.\n- Whether gross margin gains or expense discipline (or both) was the primary driver of the operating leverage observed.\n- The magnitude of any other operating expense category changes beyond R&D.",
+        "sources": {
+          "E2": {
+            "accession": "0001045810-26-000075",
+            "evidence_type": "management_explanation",
+            "filing_date": "2026-08-26",
+            "limitation": "Gross margin is not operating margin. These passages provide relevant context but do not quantitatively decompose the full 10.8-point operating-margin change.",
+            "passages": [
+              {
+                "locator": {
+                  "end": 115135,
+                  "start": 114693
+                },
+                "quote": "Gross margin increased to 75.0% for the second quarter of fiscal year 2027 compared to 72.4% for the second quarter of fiscal year 2026, and 75.0% for the first half of fiscal year 2027 compared to 66.6% for the first half of fiscal year 2026 due to improved mix from Blackwell Ultra. Gross margin for the first half of fiscal year 2026 was also impacted by a $4.5 billion charge associated with H20 excess inventory and purchase obligations."
+              },
+              {
+                "locator": {
+                  "end": 117163,
+                  "start": 116792
+                },
+                "quote": "The increases in research and development expenses for the second quarter and first half of fiscal year 2027 were primarily driven by a 127% and 120% increase in compute infrastructure, respectively, and a 30% increase in each fiscal year 2027 period in compensation and benefits, including stock-based compensation, reflecting employee growth and compensation increases."
+              }
+            ],
+            "quote": "Gross margin increased to 75.0% for the second quarter of fiscal year 2027 compared to 72.4% for the second quarter of fiscal year 2026, and 75.0% for the first half of fiscal year 2027 compared to 66.6% for the first half of fiscal year 2026 due to improved mix from Blackwell Ultra. Gross margin for the first half of fiscal year 2026 was also impacted by a $4.5 billion charge associated with H20 excess inventory and purchase obligations.\n\n[Separate excerpt]\n\nThe increases in research and development expenses for the second quarter and first half of fiscal year 2027 were primarily driven by a 127% and 120% increase in compute infrastructure, respectively, and a 30% increase in each fiscal year 2027 period in compensation and benefits, including stock-based compensation, reflecting employee growth and compensation increases.",
+            "retrieval_method": "Topic-selected curated excerpts, hash and location checked; not full-document search.",
+            "section": "MD&A / Gross Profit and Gross Margin; Operating Expenses",
+            "source_id": "E2",
+            "source_sha256": "c62f468da4e16606e3b364351484ea3e4d7e8f7c12259061392548f2114330f1",
+            "source_url": "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000075/nvda-20260726.htm",
+            "supports": [
+              "Management attributes improved gross margin to Blackwell Ultra mix and notes the prior-year H20 charge. R&D expense increases are attributed to compute infrastructure and compensation."
+            ]
+          },
+          "F1": {
+            "accession": "0001045810-26-000075",
+            "answer_boundaries": {
+              "cash_flow": "Figures establish changes, not what caused the revenue versus cash-flow growth-rate gap. General timing definitions are not a decomposition of this observed gap.",
+              "coverage": "This financial tool returns figures, not management explanations. Request get_topic_evidence for profitability or EPS context; no tool provides a complete causal decomposition.",
+              "eps": "Lower weighted-average diluted shares are consistent with higher EPS holding earnings constant. Net income increased. Do not call it unchanged or smaller. Do not assign a percentage-point contribution to shares: this tool has not reconciled the EPS numerator and rounded reported EPS. No business explanation of the share decline is established here."
+            },
+            "display_values": {
+              "diluted_share_count_change": "-233 million shares",
+              "operating_cash_flow_growth": "74.0%",
+              "revenue_growth": "95.8%"
+            },
+            "filing_table_units": {
+              "displayed_six_month_revenue": 177837,
+              "limit": "This particular table uses millions except per-share data. Check each table's heading; do not generalize to every SEC filing. Dollar units in the API do not establish unrounded precision.",
+              "multiplier_to_USD": 1000000,
+              "normalized_revenue_USD": 177837000000,
+              "verified_heading": "Condensed Consolidated Statements of Income (In millions, except per share data)"
+            },
+            "learning_note": "Revenue records sales recognized during a period. Operating cash flow records cash generated or used by business operations. Recognizing a sale and receiving cash can happen at different times, so the two measures can grow at different rates. Operating cash flow also reflects operating payments and other adjustments.",
+            "limitation": "Figures show changes, not their causes. EPS uses reported rounded values.",
+            "metrics": {
+              "Diluted EPS": {
+                "absolute_change": 3.01,
+                "current": 4.85,
+                "growth_percent": 163.58695652173913,
+                "prior": 1.84,
+                "unit": "USD/shares"
+              },
+              "Diluted weighted-average shares": {
+                "absolute_change": -233000000,
+                "change_in_millions_of_shares": -233.0,
+                "current": 24338000000,
+                "growth_percent": -0.9482723535875626,
+                "prior": 24571000000,
+                "unit": "shares"
+              },
+              "Net income": {
+                "absolute_change": 72813000000,
+                "current": 118010000000,
+                "growth_percent": 161.10140053543375,
+                "prior": 45197000000,
+                "unit": "USD"
+              },
+              "Operating cash flow": {
+                "absolute_change": 31642000000,
+                "current": 74421000000,
+                "growth_percent": 73.9661983683583,
+                "prior": 42779000000,
+                "unit": "USD"
+              },
+              "Operating income": {
+                "absolute_change": 67192000000,
+                "current": 117270000000,
+                "growth_percent": 134.17468748751946,
+                "prior": 50078000000,
+                "unit": "USD"
+              },
+              "Revenue": {
+                "absolute_change": 87032000000,
+                "current": 177837000000,
+                "growth_percent": 95.84494245911569,
+                "prior": 90805000000,
+                "unit": "USD"
+              }
+            },
+            "operating_margin_change_percentage_points": 10.793462392710211,
+            "operating_margin_percent": {
+              "current": 65.94240793535654,
+              "prior": 55.14894554264633
+            },
+            "period_days": 182,
+            "period_labels": {
+              "current": "Six months ended 2026-07-26",
+              "prior": "Six months ended 2025-07-27"
+            },
+            "periods": {
+              "current": [
+                "2026-01-26",
+                "2026-07-26"
+              ],
+              "prior": [
+                "2025-01-27",
+                "2025-07-27"
+              ]
+            },
+            "quarterly_revenue_context": {
+              "duration": "three months",
+              "end": "2026-07-26",
+              "start": "2026-04-27",
+              "unit": "USD",
+              "value": 96221000000,
+              "warning": "96.221B is present in this filing as THREE-MONTH revenue. Do not pair it with six-month cash flow. This is a period-check example, not general quarterly coverage."
+            },
+            "revenue_minus_cash_flow_growth_percentage_points": 21.87874409075738,
+            "scope": "Fixed historical filing dated 2026-08-26; not a live refresh.",
+            "source_id": "F1",
+            "source_url": "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000075/nvda-20260726.htm"
+          }
+        },
+        "trace": [
+          {
+            "ok": true,
+            "tool": "get_financial_comparison"
+          },
+          {
+            "ok": true,
+            "tool": "get_topic_evidence"
+          }
+        ],
+        "total_tokens": 5803,
+        "model_requests": 2
+      }
+    },
+    {
+      "created_at": "2026-12-03T04:54:37.615894+00:00",
+      "question": "How did diluted GAAP earnings per share change? Compare EPS growth, net income growth and weighted-average diluted shares for the supported six-month periods. Note rounded EPS and limits on causal attribution.",
+      "review_status": "unreviewed",
+      "result": {
+        "answer": "## Calculated Findings\n\n**Diluted GAAP EPS comparison (rounded):**\n- Six months ended 2025-07-27: **$1.84** per share  \n- Six months ended 2026-07-26: **$4.85** per share  \n- Absolute change: **+$3.01**  \n- Growth rate: **163.6%** [F1]\n\n**Net income and weighted-average diluted shares:**\n- Net income grew from $45.2 billion to $118.0 billion, an increase of $72.8 billion or **161.1%** [F1]\n- Weighted-average diluted shares declined from 24,571 million to 24,338 million, a decrease of **233 million shares or \u22120.9%** [F1]\n\n**EPS growth versus net income growth:**\nEPS growth (163.6%) exceeded net income growth (161.1%) by approximately 2.5 percentage points. This difference reflects the decline in weighted-average diluted shares; a smaller denominator amplifies the per-share metric.\n\n## Supported Evidence\n\nThe EPS calculation uses net income as the numerator and weighted-average diluted shares as the denominator. The company repurchased 203 million shares during the first half of fiscal 2027, as disclosed in Note 3 [E3]. However, the 233 million year-over-year decrease in weighted-average diluted shares differs from the 203 million repurchased, and no complete reconciliation of that difference is established by these summary figures.\n\n## Unknowns\n\nReported diluted EPS is rounded to two decimal places ($1.84 and $4.85); the exact unrounded EPS values and any rounding-induced precision are not disclosed. The specific composition of the 233 million share-count decline\u2014including impacts from equity awards, option exercises, and other dilutive or anti-dilutive effects\u2014cannot be fully traced from the available excerpts. The retrieved material does not establish a complete causal explanation for why EPS growth exceeded net income growth beyond the arithmetic relationship of the declining share denominator.",
+        "sources": {
+          "E3": {
+            "accession": "0001045810-26-000075",
+            "evidence_type": "filing_note_and_management_disclosure",
+            "filing_date": "2026-08-26",
+            "limitation": "203 million repurchased shares are not the same measure as the 233 million year-over-year decrease in weighted-average diluted shares. No complete reconciliation of that decrease or the reported EPS-growth gap is established by these excerpts. Reported EPS is rounded.",
+            "passages": [
+              {
+                "locator": {
+                  "end": 46013,
+                  "start": 45029
+                },
+                "quote": "Note 3 - Net Income Per Share The following are the basic and diluted net income per share computations for the periods presented: Three Months Ended Six Months Ended Jul 26, 2026 Jul 27, 2025 Jul 26, 2026 Jul 27, 2025 (In millions, except per share data) Numerator: Net income $ 59,688 $ 26,422 $ 118,010 $ 45,197 Denominator: Basic weighted average shares 24,190 24,366 24,238 24,404 Dilutive impact of outstanding equity awards 95 166 100 167 Diluted weighted average shares 24,285 24,532 24,338 24,571 Net income per share: Basic (1) $ 2.47 $ 1.08 $ 4.87 $ 1.85 Diluted (2) $ 2.46 $ 1.08 $ 4.85 $ 1.84 Anti-dilutive equity awards excluded from diluted net income per share 7 3 52 60 (1) Net income divided by basic weighted average shares. (2) Net income divided by diluted weighted average shares. Diluted net income per share was computed using the weighted average number of common and potentially dilutive shares outstanding during the period, using the treasury stock method."
+              },
+              {
+                "locator": {
+                  "end": 122732,
+                  "start": 122555
+                },
+                "quote": "In the second quarter and first half of fiscal year 2027, we repurchased 94 million and 203 million shares of our common stock for $19.7 billion and $39.8 billion, respectively."
+              }
+            ],
+            "quote": "Note 3 - Net Income Per Share The following are the basic and diluted net income per share computations for the periods presented: Three Months Ended Six Months Ended Jul 26, 2026 Jul 27, 2025 Jul 26, 2026 Jul 27, 2025 (In millions, except per share data) Numerator: Net income $ 59,688 $ 26,422 $ 118,010 $ 45,197 Denominator: Basic weighted average shares 24,190 24,366 24,238 24,404 Dilutive impact of outstanding equity awards 95 166 100 167 Diluted weighted average shares 24,285 24,532 24,338 24,571 Net income per share: Basic (1) $ 2.47 $ 1.08 $ 4.87 $ 1.85 Diluted (2) $ 2.46 $ 1.08 $ 4.85 $ 1.84 Anti-dilutive equity awards excluded from diluted net income per share 7 3 52 60 (1) Net income divided by basic weighted average shares. (2) Net income divided by diluted weighted average shares. Diluted net income per share was computed using the weighted average number of common and potentially dilutive shares outstanding during the period, using the treasury stock method.\n\n[Separate excerpt]\n\nIn the second quarter and first half of fiscal year 2027, we repurchased 94 million and 203 million shares of our common stock for $19.7 billion and $39.8 billion, respectively.",
+            "retrieval_method": "Topic-selected curated excerpts, hash and location checked; not full-document search.",
+            "section": "Note 3 / Net Income Per Share; MD&A / Capital Return to Shareholders",
+            "source_id": "E3",
+            "source_sha256": "c62f468da4e16606e3b364351484ea3e4d7e8f7c12259061392548f2114330f1",
+            "source_url": "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000075/nvda-20260726.htm",
+            "supports": [
+              "Note 3 identifies net income as the numerator and diluted weighted-average shares as the denominator for the displayed EPS.",
+              "The company reports repurchasing 203 million shares in the first half of fiscal 2027."
+            ]
+          },
+          "F1": {
+            "accession": "0001045810-26-000075",
+            "answer_boundaries": {
+              "cash_flow": "Figures establish changes, not what caused the revenue versus cash-flow growth-rate gap. General timing definitions are not a decomposition of this observed gap.",
+              "coverage": "This financial tool returns figures, not management explanations. Request get_topic_evidence for profitability or EPS context; no tool provides a complete causal decomposition.",
+              "eps": "Lower weighted-average diluted shares are consistent with higher EPS holding earnings constant. Net income increased. Do not call it unchanged or smaller. Do not assign a percentage-point contribution to shares: this tool has not reconciled the EPS numerator and rounded reported EPS. No business explanation of the share decline is established here."
+            },
+            "display_values": {
+              "diluted_share_count_change": "-233 million shares",
+              "operating_cash_flow_growth": "74.0%",
+              "revenue_growth": "95.8%"
+            },
+            "filing_table_units": {
+              "displayed_six_month_revenue": 177837,
+              "limit": "This particular table uses millions except per-share data. Check each table's heading; do not generalize to every SEC filing. Dollar units in the API do not establish unrounded precision.",
+              "multiplier_to_USD": 1000000,
+              "normalized_revenue_USD": 177837000000,
+              "verified_heading": "Condensed Consolidated Statements of Income (In millions, except per share data)"
+            },
+            "learning_note": "Revenue records sales recognized during a period. Operating cash flow records cash generated or used by business operations. Recognizing a sale and receiving cash can happen at different times, so the two measures can grow at different rates. Operating cash flow also reflects operating payments and other adjustments.",
+            "limitation": "Figures show changes, not their causes. EPS uses reported rounded values.",
+            "metrics": {
+              "Diluted EPS": {
+                "absolute_change": 3.01,
+                "current": 4.85,
+                "growth_percent": 163.58695652173913,
+                "prior": 1.84,
+                "unit": "USD/shares"
+              },
+              "Diluted weighted-average shares": {
+                "absolute_change": -233000000,
+                "change_in_millions_of_shares": -233.0,
+                "current": 24338000000,
+                "growth_percent": -0.9482723535875626,
+                "prior": 24571000000,
+                "unit": "shares"
+              },
+              "Net income": {
+                "absolute_change": 72813000000,
+                "current": 118010000000,
+                "growth_percent": 161.10140053543375,
+                "prior": 45197000000,
+                "unit": "USD"
+              },
+              "Operating cash flow": {
+                "absolute_change": 31642000000,
+                "current": 74421000000,
+                "growth_percent": 73.9661983683583,
+                "prior": 42779000000,
+                "unit": "USD"
+              },
+              "Operating income": {
+                "absolute_change": 67192000000,
+                "current": 117270000000,
+                "growth_percent": 134.17468748751946,
+                "prior": 50078000000,
+                "unit": "USD"
+              },
+              "Revenue": {
+                "absolute_change": 87032000000,
+                "current": 177837000000,
+                "growth_percent": 95.84494245911569,
+                "prior": 90805000000,
+                "unit": "USD"
+              }
+            },
+            "operating_margin_change_percentage_points": 10.793462392710211,
+            "operating_margin_percent": {
+              "current": 65.94240793535654,
+              "prior": 55.14894554264633
+            },
+            "period_days": 182,
+            "period_labels": {
+              "current": "Six months ended 2026-07-26",
+              "prior": "Six months ended 2025-07-27"
+            },
+            "periods": {
+              "current": [
+                "2026-01-26",
+                "2026-07-26"
+              ],
+              "prior": [
+                "2025-01-27",
+                "2025-07-27"
+              ]
+            },
+            "quarterly_revenue_context": {
+              "duration": "three months",
+              "end": "2026-07-26",
+              "start": "2026-04-27",
+              "unit": "USD",
+              "value": 96221000000,
+              "warning": "96.221B is present in this filing as THREE-MONTH revenue. Do not pair it with six-month cash flow. This is a period-check example, not general quarterly coverage."
+            },
+            "revenue_minus_cash_flow_growth_percentage_points": 21.87874409075738,
+            "scope": "Fixed historical filing dated 2026-08-26; not a live refresh.",
+            "source_id": "F1",
+            "source_url": "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000075/nvda-20260726.htm"
+          }
+        },
+        "trace": [
+          {
+            "ok": true,
+            "tool": "get_financial_comparison"
+          },
+          {
+            "ok": true,
+            "tool": "get_topic_evidence"
+          }
+        ],
+        "total_tokens": 6382,
+        "model_requests": 2
+      }
+    }
+  ]
+}

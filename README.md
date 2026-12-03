@@ -6,11 +6,19 @@ Signal helps individuals identify financial changes worth investigating and insp
 
 Built by Yara Alsinan for MIT 1.125. Final pilot updated December 3, 2026. Final presentation below; midpoint video retained as an archive.
 
+## Public interactive demo
+
+[Open Signal in your browser](https://yara-alsinan.github.io/signal/)
+
+Hosted on GitHub Pages; no installation or API key is needed. The website presents four actual saved research answers, expandable source evidence, and financial figures exported from the Python calculation tool. It is clearly labeled as a recorded demo of the historical snapshot: it makes no model calls and does not update answers or data. The full Python application below supports new AI research, persistent local history and manual metadata checks.
+
+The static site is in `docs/`; GitHub Pages publishes `main` → `/docs`. Its `data.json` contains only public financial inputs and saved research outputs, without credentials, request headers or private configuration. Public visitors do not share a writable SQLite history. Updating the Python app does not automatically regenerate these recorded demo assets.
+
 ## Final video (3:45)
 
 [Watch or download the final video](https://github.com/yara-alsinan/signal/raw/refs/heads/main/video/Signal-Final.mp4) · [Video file](video/Signal-Final.mp4) · [Transcript](video/Signal-Final-Transcript.txt) · [English subtitles](video/Signal-Final.srt)
 
-The final walkthrough uses disclosed synthetic narration, implementation excerpts and actual screenshots of saved live results. It demonstrates a supported explanation, an honest unknown and persistent history. It reports development evaluation with its scope and limitations, including remaining interpretation errors and blocked automated SEC access. It is a narrated screenshot walkthrough, not a new live screen recording. The demonstrated implementation is commit `4d2c474`; subsequent changes in this delivery add video and documentation only.
+The final walkthrough uses disclosed synthetic narration, implementation excerpts and actual screenshots of saved live results. It demonstrates a supported explanation, an honest unknown and persistent history. It reports development evaluation with its scope and limitations, including remaining interpretation errors and blocked automated SEC access. It is a narrated screenshot walkthrough, not a new live screen recording. The demonstrated implementation is commit `4d2c474`; the public GitHub Pages demo was added afterward as a separate presentation of recorded results.
 
 | Time | Topic |
 | --- | --- |
