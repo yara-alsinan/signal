@@ -30,6 +30,7 @@ fetch('data.json').then(r=>{if(!r.ok)throw Error('Data unavailable');return r.js
   document.querySelector('#question').textContent=entry.question;
   document.querySelector('#record-date').textContent=`Saved ${entry.created_at.slice(0,10)} · original review status: ${entry.review_status}. Viewing this example does not refresh its data.`;
   document.querySelector('#answer').innerHTML=markdown(entry.result.answer);
+  if(index===3){const note=document.createElement('p');note.className='notice';note.textContent='Review note: The 203 million repurchase disclosure is in MD&A, rather than Note 3 as this saved answer states. Rounded EPS also limits attributing the entire EPS-growth gap to share-count changes. The original answer is retained for inspection.';document.querySelector('#answer').append(note);}
   const sources=document.querySelector('#sources');sources.replaceChildren();
   for(const [id,source] of Object.entries(entry.result.sources)){
     const detail=document.createElement('details');
