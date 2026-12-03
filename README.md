@@ -6,7 +6,7 @@ Signal helps individuals identify financial changes worth investigating and insp
 
 Built by Yara Alsinan for MIT 1.125. Final pilot updated December 3, 2026. Final presentation below; midpoint video retained as an archive.
 
-## Final video (3:35)
+## Final video (3:45)
 
 [Watch or download the final video](https://github.com/yara-alsinan/signal/raw/refs/heads/main/video/Signal-Final.mp4) · [Video file](video/Signal-Final.mp4) · [Transcript](video/Signal-Final-Transcript.txt) · [English subtitles](video/Signal-Final.srt)
 
@@ -14,17 +14,18 @@ The final walkthrough uses disclosed synthetic narration, implementation excerpt
 
 | Time | Topic |
 | --- | --- |
-| 0:00 | Introduction and problem |
-| 0:30 | Architecture and dataset |
-| 0:53 | Important implementation code |
-| 1:16 | App overview |
-| 1:31 | Supported management explanation |
-| 1:51 | Honest unknown |
-| 2:11 | Persistent research history |
-| 2:26 | Progress since midpoint and error correction |
-| 2:46 | Development evaluation results |
-| 3:11 | Manual metadata workflow and access limitation |
-| 3:26 | Conclusion and remaining work |
+| 0:00 | Signal |
+| 0:10 | Help people investigate financial changes |
+| 0:41 | Architecture and public data |
+| 1:02 | Code controls calculations and evidence |
+| 1:25 | Demo: working interface |
+| 1:41 | Demo: supported explanation |
+| 1:59 | Demo: honest unknown |
+| 2:21 | Demo: persistent history |
+| 2:36 | Progress since midpoint |
+| 2:57 | Development evaluation showed improvement |
+| 3:20 | Demo: manual metadata workflow |
+| 3:36 | A focused, inspectable research pilot |
 
 ## Midpoint video (archive)
 
