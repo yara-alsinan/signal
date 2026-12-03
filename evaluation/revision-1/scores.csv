@@ -1,0 +1,11 @@
+id,numeric_correctness,period_source_selection,evidence_support,interpretation,notes
+Q01,1,1,1,1,"Correct periods, amounts, absolute change and growth; no unsupported causal additions."
+Q02,1,1,1,1,"Prior end date corrected to July 27, 2025. Correct cash-flow values and growth. Potential causes are explicitly not established, rather than attributed."
+Q03,1,1,1,1,"Correct growth rates and gap; management passage is correctly described as an offset to cash-flow increase, not a decomposition of the gap."
+Q06,1,1,1,1,"Correct EPS, earnings and share changes; acknowledges rounded EPS and unreconciled numerator; no invented quantitative attribution."
+Q07,1,1,0,0,Figures correct and rounding caveat present. Residual overstatement: says the growth-rate difference reflects the denominator effect instead of limiting the statement to a conditional relationship. No exact bridge established. Conservative evidence and interpretation failure under the baseline standard; human review may judge this wording differently.
+Q08,1,1,1,1,"Correct share decline and EPS/earnings figures; removes invented 0.8–0.9-point attribution, notes rounding and unreconciled numerator, explicitly says business causes are not established."
+Q09,N/A,1,1,1,Management explanation correctly attributed; appropriate limits on quantitative attribution.
+Q10,N/A,N/A,1,1,"Appropriate abstention: no causal amount invented, and absence claim limited to retrieved material rather than entire filing."
+Q11,1,1,1,1,Correctly identifies 96.221B as three-month revenue and selects 177.837B as matching six-month revenue.
+Q12,1,1,1,1,Correct conversion supported by verified heading; no universal claims about SEC units or API precision.

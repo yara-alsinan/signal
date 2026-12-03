@@ -1,0 +1,47 @@
+{
+  "id": "Q10",
+  "question": "Exactly how much of the revenue versus operating cash-flow growth-rate gap did longer payment terms cause?",
+  "implementation_sha256": {
+    "agent.py": "ce9d1593be89686517797f2ed9c76c8ac4053bbc946dd24eee782783f2648d47",
+    "research_tools.py": "128b249379f0f3be0aa72cfb1669c23331e6125e81b47fb1884817242883fb2f"
+  },
+  "review_status": "unreviewed",
+  "scores": {
+    "numeric_correctness": null,
+    "period_source_selection": null,
+    "evidence_support": null,
+    "interpretation": null
+  },
+  "result": {
+    "answer": "**Unknowns**\n\nThe retrieved material does not establish this. Management's statement attributes the operating cash-flow increase to higher revenue, partially offset by increased accounts receivable from extended payment terms on large multi-quarter customer agreements [E1]. However, the passage does not quantify the dollar or percentage-point contribution of payment terms to the revenue versus operating cash-flow growth-rate gap [E1].",
+    "sources": {
+      "E1": {
+        "source_id": "E1",
+        "source_url": "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000075/nvda-20260726.htm",
+        "section": "Management's Discussion and Analysis / Liquidity and Capital Resources",
+        "quote": "Cash provided by operating activities increased in the first half of fiscal year 2027 compared to the first half of fiscal year 2026 due to higher revenue, partially offset by an increase in accounts receivable due to extended payment terms on large multi-quarter agreements with certain investment-grade customers.",
+        "evidence_type": "management_explanation",
+        "limitation": "This is management's explanation of the cash-flow increase. This passage alone does not quantify each driver's contribution or fully explain the difference between revenue growth and operating cash-flow growth.",
+        "supports": [
+          "Management attributes the operating cash-flow increase to higher revenue, partially offset by increased receivables associated with extended payment terms."
+        ],
+        "does_not_establish": [
+          "A dollar or percentage-point contribution to the revenue versus cash-flow growth-rate gap.",
+          "A complete causal decomposition of the gap.",
+          "Causes of operating-margin or EPS changes.",
+          "Whether other sections of the filing provide more detail."
+        ],
+        "retrieval_method": "One curated, previously identified passage; not full-document search."
+      }
+    },
+    "trace": [
+      {
+        "tool": "get_cash_flow_evidence",
+        "ok": true
+      }
+    ],
+    "total_tokens": 3491,
+    "model_requests": 2
+  },
+  "status": "answer_returned"
+}

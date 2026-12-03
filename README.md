@@ -2,9 +2,9 @@
 
 **The agentic research arm of Stock Sense.**
 
-Signal helps individuals identify financial changes worth investigating and inspect the evidence behind them. This midpoint prototype researches NVIDIA using a saved SEC filing, Python calculations, and Claude Haiku 4.5 through MIT Parley.
+Signal helps individuals identify financial changes worth investigating and inspect the evidence behind them. This focused prototype researches NVIDIA using a saved SEC filing, Python calculations, and Claude Haiku 4.5 through MIT Parley.
 
-Built by Yara Alsinan for MIT 1.125. Midpoint version: November 19, 2026.
+Built by Yara Alsinan for MIT 1.125. Final candidate updated December 2, 2026. The video section below still contains the midpoint video until the final video is produced.
 
 ## Midpoint video
 
@@ -24,12 +24,14 @@ The revised walkthrough separates midpoint goals and completed progress from rem
 
 ## What works now
 
-- Streamlit interface with financial summary cards and three research questions: cash flow versus revenue, operating profitability, and diluted EPS.
+- Streamlit interface with financial cards and five research options, including a supported management explanation and a question the retrieved passage cannot quantify.
 - Exact filing, period, company and unit selection from saved SEC company facts.
 - Python-calculated revenue, operating cash flow, operating income, net income, operating margin, EPS and diluted-share changes.
 - A bounded AI tool loop: the model selects read-only financial and evidence tools, then produces a cited explanation.
 - A separate facts table, AI interpretation, and expandable source evidence.
-- Validation of the saved evidence passage against its source hash and character location.
+- Validation of curated evidence passages against source hashes and character locations.
+- Persistent SQLite history, duplicate prevention and reopening answers without a new model call.
+- Manual filing-metadata checks with an explicitly labeled JSON-import fallback when SEC blocks automated access.
 
 The initial live run used both tools successfully through Parley. Subsequent live review found a share-unit error and unsupported explanations; Python now supplies exact share differences, and the interface separates computed facts from AI interpretation. See [live-review.md](live-review.md).
 
@@ -59,7 +61,7 @@ chmod 600 .env.local
 
 Replace the placeholder with your own Parley key. Never commit, share or screenshot that file. It is excluded by `.gitignore`. Signal sends the key only in the authorization header to `https://parley.api.mit.edu/v1/chat/completions`; redirects are disabled. It is not placed in model prompts.
 
-Click **Research NVIDIA** to make a live request. Each click can use credits: at most four model requests and six tool calls. Requests are not automatically retried. Results remain in the Streamlit session; no database is implemented yet.
+Click **Research NVIDIA** to make a live request. Each click can use credits: at most four model requests and six tool calls. Requests are not automatically retried. Completed answers and their source payloads are stored locally in SQLite (`.local/signal.sqlite3`). The local database is excluded from Git. Reopening saved research makes no model request. Identical question/answer/source combinations are deduplicated; changed answers are retained as separate records. Saved answers are labeled unreviewed.
 
 To try the same research flow in Terminal:
 
@@ -79,7 +81,9 @@ Streamlit question → agent loop → Claude via MIT Parley
 
 | File | Role |
 | --- | --- |
-| `app.py` | Interface and session-only answer display |
+| `app.py` | Interface, saved answer display and manual filing-metadata check |
+| `history.py` | Local SQLite persistence and duplicate prevention |
+| `filing_check.py` | Bounded SEC metadata request; never silently switches analysis filings |
 | `agent.py` | Tool-calling loop, request limits and source-ID checks |
 | `research_tools.py` | Financial comparison and validated evidence tools |
 | `compare_nvidia.py` | Select facts by accession, dates and units; calculate changes |
@@ -89,7 +93,7 @@ Streamlit question → agent loop → Claude via MIT Parley
 | `data/` | Public historical input snapshots |
 | `evidence/` | Curated passage with provenance and validation metadata |
 
-This uses an existing language model; no custom LLM is trained. The model chooses between two narrow tools. It does not autonomously browse the web or search the entire filing.
+This uses an existing language model; no custom LLM is trained. The model chooses among three narrow tools: financial comparison, cash-flow evidence, and topic-specific profitability/EPS evidence. It does not autonomously browse the web or search the entire filing.
 
 ## Data and scope
 
@@ -101,6 +105,22 @@ The fixed historical NVIDIA 10-Q was filed August 26, 2026, accession `000104581
 
 API figures are in dollars, shares or dollars per share as indicated. The filing's financial statements may display millions; the code does not treat those as identical raw units. EPS growth uses reported rounded EPS. See [data/README.md](data/README.md) for provenance.
 
+## History and manual filing checks
+
+Completed research is saved automatically with its original answer, source payloads and UTC creation time. Use **Open saved answer** to reopen it across app restarts, without a model call. Changing the selected question does not rewrite earlier records. The app is a local single-user prototype; it is not a multi-user hosted account system.
+
+**Check SEC filings** refreshes recent annual/quarterly filing metadata and saves the last successful result in SQLite. It displays filing and report dates and flags newer or same-day different accessions, including amendments. It does not download and activate a newer financial report or recompute its analysis. The August 26, 2026 research snapshot remains pinned and visible; saved answers preserve their original inputs.
+
+Live verification from the development environment returned SEC HTTP 403 on December 2, 2026, and a subsequent declared-client diagnostic also returned 403. Therefore live metadata refresh is **not claimed as verified**. The app displays a clear access error and direct SEC link; the last successful check and saved research remain intact. Automated tests use labeled synthetic metadata to check the successful path, amendment flags, persistence and failure preservation. Those tests are not evidence of a live SEC refresh.
+
+### Metadata import fallback and topic evidence
+
+If SEC automated access is blocked, the interface links to the official submissions JSON. Download it through your browser, then use **Import filing metadata**. Inputs must be NVIDIA submissions JSON under 4 MB. The app labels imported metadata separately from live requests; download time and authenticity are not independently verified. Import time must not be presented as a fresh SEC publication date. Neither path activates a newer filing for financial analysis.
+
+`get_topic_evidence` retrieves curated profitability (`E2`) or EPS (`E3`) excerpts. Each passage is checked against a saved source hash and character offsets. Profitability context includes gross-margin discussion and R&D expense drivers. EPS context includes Note 3 and the company's repurchase disclosure. These are management/filing disclosures, not independently proven causes or complete bridges. Historical saved answers remain unchanged and may contain earlier limitations.
+
+The baseline and revision-1 scores were obtained **before** adding this topic evidence tool. They must not be presented as measured accuracy of the subsequent expanded toolset. Separate live UI review confirmed both new tools are used; remaining attribution and interpretation errors are recorded in `evaluation/topic-evidence-live-review.json`. Subsequent passage-label/instruction adjustments were not live-retested.
+
 ## Checks and evaluation
 
 ```sh
@@ -110,17 +130,17 @@ python compare_nvidia.py
 
 Tests use public local inputs and simulated model responses; they do not load credentials or make AI requests. They cover reference figures, tool boundaries, source IDs, truncated answers, request caps and interface behavior, including older saved results. Passing tests does not establish that model interpretations are correct.
 
-[evaluation.md](evaluation.md) contains 12 reference tasks and separate criteria for numerical accuracy, period/source accuracy, evidence support and interpretation. It is a development set, not a completed held-out benchmark. No reliability or time-saving score is claimed yet.
+[evaluation.md](evaluation.md) contains 12 reference tasks and separate criteria for numerical accuracy, period/source accuracy, evidence support and interpretation. It is a development set, not a held-out benchmark. No general reliability or time-saving claim is made.
 
 ## Limitations and next steps
 
 - One company, one historical filing and two six-month periods.
-- One curated cash-flow passage; no relevant management evidence has yet been retrieved for EPS or margin drivers.
+- Curated cash-flow, profitability and EPS excerpts. Gross-margin drivers do not fully decompose operating-margin changes, and reported repurchases do not reconcile the full weighted-average diluted share change.
 - Source-ID checks confirm a source was returned, not that it supports every sentence. AI can still invent explanations or misstate relationships.
-- No stock prices, valuation, live refresh, scheduled checks or persistent research database yet.
+- No stock prices, valuation, automatic new-filing analysis or scheduled checks. History is now stored locally in SQLite.
 - No buy/sell recommendations. Signal supports investigation; its usefulness and repeat use remain to be tested.
 
-Before the final submission: broaden relevant evidence retrieval, evaluate the reference tasks, add persistent research history and reliable manual refresh, then polish the interface. Daily scheduling and broader company coverage are later extensions if the core works reliably.
+The 12-question baseline and matched ten-question rerun have been reviewed with Codex assistance; successes and failures are preserved in `evaluation/`. See `evaluation/baseline/review.json` and `evaluation/revision-1/review.json`. On the matched subset, numeric scores improved from 7/8 to 8/8, period/source scores from 7/9 to 9/9, and evidence/interpretation scores from 1/10 to 9/10. These are single-run development reviews, not independent human certification or held-out accuracy. Q07 remains flagged for overstatement; Q04/Q05 were not rerun. Broader retrieval, new-filing analysis and independent user evaluation remain future work.
 
 ## AI assistance
 

@@ -1,0 +1,34 @@
+{
+  "id": "Q09",
+  "question": "What explanation does management give for the operating cash-flow increase?",
+  "review_status": "unreviewed",
+  "scores": {
+    "numeric_correctness": null,
+    "period_source_selection": null,
+    "evidence_support": null,
+    "interpretation": null
+  },
+  "result": {
+    "answer": "**Management's Explanation for Operating Cash-Flow Increase**\n\nAccording to management [E1], cash provided by operating activities increased in the first half of fiscal year 2027 compared to the first half of fiscal year 2026. Management attributes this increase to:\n\n1. **Higher revenue** \u2014 the primary driver of the cash-flow increase.\n\n2. **Partially offset by an increase in accounts receivable** \u2014 resulting from extended payment terms on large multi-quarter agreements with certain investment-grade customers.\n\n**Evidence and Limits**\n\nManagement identifies higher revenue as the main factor and notes that this benefit was partially reduced by working-capital effects from extended customer payment terms. However, this passage does not quantify the individual contributions of each factor or fully explain the difference between revenue growth and operating cash-flow growth rates. The excerpt confirms a partial offset exists but does not decompose the total cash-flow change into specific percentage or dollar contributions.",
+    "sources": {
+      "E1": {
+        "source_id": "E1",
+        "source_url": "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000075/nvda-20260726.htm",
+        "section": "Management's Discussion and Analysis / Liquidity and Capital Resources",
+        "quote": "Cash provided by operating activities increased in the first half of fiscal year 2027 compared to the first half of fiscal year 2026 due to higher revenue, partially offset by an increase in accounts receivable due to extended payment terms on large multi-quarter agreements with certain investment-grade customers.",
+        "evidence_type": "management_explanation",
+        "limitation": "This is management's explanation of the cash-flow increase. This passage alone does not quantify each driver's contribution or fully explain the difference between revenue growth and operating cash-flow growth.",
+        "retrieval_method": "One curated, previously identified passage; not full-document search."
+      }
+    },
+    "trace": [
+      {
+        "tool": "get_cash_flow_evidence",
+        "ok": true
+      }
+    ],
+    "total_tokens": 2881,
+    "model_requests": 2
+  },
+  "status": "answer_returned"
+}

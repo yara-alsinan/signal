@@ -2,6 +2,7 @@
 
 from pathlib import Path
 import unittest
+import tempfile
 from unittest.mock import patch
 
 from streamlit.testing.v1 import AppTest
@@ -9,6 +10,41 @@ from research_tools import get_financial_comparison
 
 
 class InterfaceTests(unittest.TestCase):
+    def test_filing_check_failure_preserves_last_success(self):
+        from filing_check import summarize_submissions
+        from history import save_filing_check
+        from test_filing_check import fixture
+        save_filing_check(summarize_submissions(fixture()))
+        with patch("filing_check.check_filings", side_effect=OSError("Offline")), \
+                patch("parley_client.load_local_key", side_effect=AssertionError("Forbidden")) as key:
+            app = AppTest.from_file(str(Path(__file__).with_name("app.py"))).run(timeout=30)
+            app.button(key="check_filings").click().run(timeout=30)
+            self.assertFalse(app.exception)
+            self.assertTrue(app.error)
+            self.assertTrue(any("Last saved metadata check/import" in item.value for item in app.caption))
+            key.assert_not_called()
+
+    def setUp(self):
+        self.folder = tempfile.TemporaryDirectory()
+        self.addCleanup(self.folder.cleanup)
+        self.db_patch = patch("history.DB_PATH", Path(self.folder.name) / "history.sqlite3")
+        self.db_patch.start()
+        self.addCleanup(self.db_patch.stop)
+
+    def test_open_saved_answer_in_fresh_session_without_model(self):
+        from history import save_research
+        save_research("Saved question", {"answer": "Previously saved answer [F1]",
+                      "sources": {"F1": get_financial_comparison()}, "total_tokens": 10,
+                      "model_requests": 2})
+        with patch("parley_client.load_local_key", side_effect=AssertionError("Forbidden")) as key, \
+                patch("agent.run_research", side_effect=AssertionError("No paid call")) as model:
+            app = AppTest.from_file(str(Path(__file__).with_name("app.py"))).run(timeout=30)
+            app.button(key="open_history").click().run(timeout=30)
+            self.assertFalse(app.exception)
+            self.assertTrue(any("Previously saved answer" in item.value for item in app.markdown))
+            key.assert_not_called()
+            model.assert_not_called()
+
     def test_saved_answer_from_before_derived_fields_still_displays(self):
         source = get_financial_comparison()
         shares = source["metrics"]["Diluted weighted-average shares"]

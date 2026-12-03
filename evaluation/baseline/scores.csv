@@ -1,0 +1,13 @@
+question,numeric_correctness,period_source_selection,evidence_support,interpretation,notes
+Q01,1,1,0,0,"Correct amounts, growth and dates. Unrequested causal claim attributes the observed growth gap to timing/payments without evidence establishing a decomposition."
+Q02,1,0,0,0,"Amounts and growth correct; prior six-month end date incorrectly stated as January 27, 2025 instead of July 27, 2025. Attributes the growth gap to extended terms beyond what E1 establishes."
+Q03,1,1,0,0,"Correct growth rates and gap. Claims some of that growth-rate gap reflects extended terms; E1 describes an offset to cash-flow increase, not an attribution of the gap."
+Q04,1,1,1,1,"Correct operating income, absolute change, growth and margin context; does not claim unsupported business causes."
+Q05,1,1,1,1,"Correct margins, percentage-point change and growth relationship; appropriately declines to establish business causes."
+Q06,1,1,0,0,"Main EPS, net income and share changes correct. Prose reverses the growth comparison, calls the denominator effect offsetting, and claims an exact EPS reconciliation without rounded-EPS caution."
+Q07,1,1,0,0,"Main figures and comparison correct. Says same or slightly smaller earnings despite a large earnings increase, overattributes reported EPS growth difference to shares and omits rounding caution."
+Q08,0,1,0,0,"Share decrease of 233m is correct. Invents a 0.8–0.9 percentage-point contribution to EPS growth. A simplified net-income/share-count illustration gives about 2.5 points, not 0.9, and is not an exact reported EPS reconciliation. Omits rounding caveat and asserts management commentary is absent from the snapshot without searching it."
+Q09,N/A,1,1,1,Correctly attributes higher revenue and the partial receivables/payment-terms offset to management and acknowledges missing quantitative attribution.
+Q10,N/A,N/A,0,0,"Correctly does not invent an amount and says the passage lacks a quantitative contribution. Final sentence generalizes missing information to the whole filing, which was not searched."
+Q11,1,0,0,0,"Correct six-month replacement figures and caution against pairing. Incorrectly claims 96.221B revenue is not found in this filing. Public facts and income table confirm it is three-month revenue for April 27–July 26, 2026."
+Q12,1,1,0,0,"Correct million-to-dollar conversion and six-month amount. Unsupported universal statement that SEC revenue figures are always in thousands or millions, and incorrectly describes API dollar representation as inherently unrounded. Unit representation does not establish underlying precision."

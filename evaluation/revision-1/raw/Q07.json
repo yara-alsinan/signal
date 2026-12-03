@@ -1,0 +1,128 @@
+{
+  "id": "Q07",
+  "question": "Did EPS grow faster than net income?",
+  "implementation_sha256": {
+    "agent.py": "ce9d1593be89686517797f2ed9c76c8ac4053bbc946dd24eee782783f2648d47",
+    "research_tools.py": "128b249379f0f3be0aa72cfb1669c23331e6125e81b47fb1884817242883fb2f"
+  },
+  "review_status": "unreviewed",
+  "scores": {
+    "numeric_correctness": null,
+    "period_source_selection": null,
+    "evidence_support": null,
+    "interpretation": null
+  },
+  "result": {
+    "answer": "**Calculated findings**\n\nYes. EPS grew faster than net income [F1]:\n- Net income growth: 161.1%\n- Diluted EPS growth: 163.6%\n\n**Supported evidence**\n\nThe difference reflects the denominator effect of share count. Weighted-average diluted shares declined by 233 million shares (\u22120.9%), from 24,571 million to 24,338 million. Reported diluted EPS is rounded; the tool notes that an exact bridge between the rounded EPS values and net income growth cannot be constructed without unrounded intermediate figures.\n\n**Unknowns**\n\nThe retrieved material does not establish what caused the share-count decline.",
+    "sources": {
+      "F1": {
+        "source_id": "F1",
+        "source_url": "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000075/nvda-20260726.htm",
+        "accession": "0001045810-26-000075",
+        "scope": "Fixed historical filing dated 2026-08-26; not a live refresh.",
+        "periods": {
+          "prior": [
+            "2025-01-27",
+            "2025-07-27"
+          ],
+          "current": [
+            "2026-01-26",
+            "2026-07-26"
+          ]
+        },
+        "metrics": {
+          "Revenue": {
+            "prior": 90805000000,
+            "current": 177837000000,
+            "unit": "USD",
+            "absolute_change": 87032000000,
+            "growth_percent": 95.84494245911569
+          },
+          "Operating cash flow": {
+            "prior": 42779000000,
+            "current": 74421000000,
+            "unit": "USD",
+            "absolute_change": 31642000000,
+            "growth_percent": 73.9661983683583
+          },
+          "Operating income": {
+            "prior": 50078000000,
+            "current": 117270000000,
+            "unit": "USD",
+            "absolute_change": 67192000000,
+            "growth_percent": 134.17468748751946
+          },
+          "Net income": {
+            "prior": 45197000000,
+            "current": 118010000000,
+            "unit": "USD",
+            "absolute_change": 72813000000,
+            "growth_percent": 161.10140053543375
+          },
+          "Diluted EPS": {
+            "prior": 1.84,
+            "current": 4.85,
+            "unit": "USD/shares",
+            "growth_percent": 163.58695652173913,
+            "absolute_change": 3.01
+          },
+          "Diluted weighted-average shares": {
+            "prior": 24571000000,
+            "current": 24338000000,
+            "unit": "shares",
+            "growth_percent": -0.9482723535875626,
+            "absolute_change": -233000000,
+            "change_in_millions_of_shares": -233.0
+          }
+        },
+        "period_labels": {
+          "prior": "Six months ended 2025-07-27",
+          "current": "Six months ended 2026-07-26"
+        },
+        "period_days": 182,
+        "quarterly_revenue_context": {
+          "start": "2026-04-27",
+          "end": "2026-07-26",
+          "duration": "three months",
+          "value": 96221000000,
+          "unit": "USD",
+          "warning": "96.221B is present in this filing as THREE-MONTH revenue. Do not pair it with six-month cash flow. This is a period-check example, not general quarterly coverage."
+        },
+        "filing_table_units": {
+          "verified_heading": "Condensed Consolidated Statements of Income (In millions, except per share data)",
+          "displayed_six_month_revenue": 177837,
+          "multiplier_to_USD": 1000000,
+          "normalized_revenue_USD": 177837000000,
+          "limit": "This particular table uses millions except per-share data. Check each table's heading; do not generalize to every SEC filing. Dollar units in the API do not establish unrounded precision."
+        },
+        "revenue_minus_cash_flow_growth_percentage_points": 21.87874409075738,
+        "operating_margin_percent": {
+          "prior": 55.14894554264633,
+          "current": 65.94240793535654
+        },
+        "operating_margin_change_percentage_points": 10.793462392710211,
+        "display_values": {
+          "revenue_growth": "95.8%",
+          "operating_cash_flow_growth": "74.0%",
+          "diluted_share_count_change": "-233 million shares"
+        },
+        "answer_boundaries": {
+          "cash_flow": "Figures establish changes, not what caused the revenue versus cash-flow growth-rate gap. General timing definitions are not a decomposition of this observed gap.",
+          "eps": "Lower weighted-average diluted shares are consistent with higher EPS holding earnings constant. Net income increased. Do not call it unchanged or smaller. Do not assign a percentage-point contribution to shares: this tool has not reconciled the EPS numerator and rounded reported EPS. No business explanation of the share decline is established here.",
+          "coverage": "No management evidence for margin or EPS drivers is retrieved by this tool. That is a retrieval limitation, not a statement that the full filing lacks such information."
+        },
+        "learning_note": "Revenue records sales recognized during a period. Operating cash flow records cash generated or used by business operations. Recognizing a sale and receiving cash can happen at different times, so the two measures can grow at different rates. Operating cash flow also reflects operating payments and other adjustments.",
+        "limitation": "Figures show changes, not their causes. EPS uses reported rounded values."
+      }
+    },
+    "trace": [
+      {
+        "tool": "get_financial_comparison",
+        "ok": true
+      }
+    ],
+    "total_tokens": 4320,
+    "model_requests": 2
+  },
+  "status": "answer_returned"
+}

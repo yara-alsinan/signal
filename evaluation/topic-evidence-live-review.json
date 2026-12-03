@@ -1,0 +1,18 @@
+{
+  "review_date": "2026-12-02",
+  "method": "Codex-assisted review of two user-shared live interface answers. Not an independent benchmark; earlier 9/10 evidence score applies to the previous toolset, not this expansion.",
+  "profitability": {
+    "status": "relevant_evidence_retrieved",
+    "findings": "Operating income and margins correct. Gross-margin and R&D passages are relevant and separately attributed. No full quantitative operating-margin bridge is supplied. Language about expense discipline should not be taken as an established business cause."
+  },
+  "eps": {
+    "status": "residual_failures_retained",
+    "findings": [
+      "Main EPS, income and share figures correct; repurchases distinguished from weighted-average share decrease.",
+      "Incorrectly attributes repurchases to Note 3. Repurchase sentence comes from MD&A / Capital Return to Shareholders.",
+      "Still overattributes the EPS-growth difference to shares despite rounding caveat.",
+      "Says unrounded EPS is not disclosed, rather than limiting the absence claim to retrieved material."
+    ],
+    "response": "Add per-passage section labels and explicit attribution constraints. Do not claim those changes solve live interpretation errors without a rerun."
+  }
+}

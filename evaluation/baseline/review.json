@@ -1,0 +1,174 @@
+{
+  "review_date": "2026-12-01",
+  "review_method": "Codex-assisted manual review against reference answers and public snapshot inputs. Human review pending; not independent human certification. Single-run development baseline, not held-out reliability evidence.",
+  "rubric": "Binary scores; null means not applicable. Numerical score covers stated arithmetic/units. Period/source score covers selection and labels. Evidence support requires all factual explanatory claims to stay supported; interpretation requires correct relationships and limitations. A correct main answer does not excuse an unsupported additional claim.",
+  "totals": {
+    "numeric_correctness": {
+      "passed": 9,
+      "applicable": 10
+    },
+    "period_source_selection": {
+      "passed": 9,
+      "applicable": 11
+    },
+    "evidence_support": {
+      "passed": 3,
+      "applicable": 12
+    },
+    "interpretation": {
+      "passed": 3,
+      "applicable": 12
+    }
+  },
+  "all_applicable_dimensions_pass": [
+    "Q04",
+    "Q05",
+    "Q09"
+  ],
+  "reviews": [
+    {
+      "id": "Q01",
+      "run_id": "20261201T064727560638Z",
+      "scores": {
+        "numeric_correctness": 1,
+        "period_source_selection": 1,
+        "evidence_support": 0,
+        "interpretation": 0
+      },
+      "notes": "Correct amounts, growth and dates. Unrequested causal claim attributes the observed growth gap to timing/payments without evidence establishing a decomposition.",
+      "raw_answer": "evaluation/baseline/raw/Q01.json"
+    },
+    {
+      "id": "Q02",
+      "run_id": "20261201T064727560638Z",
+      "scores": {
+        "numeric_correctness": 1,
+        "period_source_selection": 0,
+        "evidence_support": 0,
+        "interpretation": 0
+      },
+      "notes": "Amounts and growth correct; prior six-month end date incorrectly stated as January 27, 2025 instead of July 27, 2025. Attributes the growth gap to extended terms beyond what E1 establishes.",
+      "raw_answer": "evaluation/baseline/raw/Q02.json"
+    },
+    {
+      "id": "Q03",
+      "run_id": "20261201T064727560638Z",
+      "scores": {
+        "numeric_correctness": 1,
+        "period_source_selection": 1,
+        "evidence_support": 0,
+        "interpretation": 0
+      },
+      "notes": "Correct growth rates and gap. Claims some of that growth-rate gap reflects extended terms; E1 describes an offset to cash-flow increase, not an attribution of the gap.",
+      "raw_answer": "evaluation/baseline/raw/Q03.json"
+    },
+    {
+      "id": "Q04",
+      "run_id": "20261201T064727560638Z",
+      "scores": {
+        "numeric_correctness": 1,
+        "period_source_selection": 1,
+        "evidence_support": 1,
+        "interpretation": 1
+      },
+      "notes": "Correct operating income, absolute change, growth and margin context; does not claim unsupported business causes.",
+      "raw_answer": "evaluation/baseline/raw/Q04.json"
+    },
+    {
+      "id": "Q05",
+      "run_id": "20261201T064727560638Z",
+      "scores": {
+        "numeric_correctness": 1,
+        "period_source_selection": 1,
+        "evidence_support": 1,
+        "interpretation": 1
+      },
+      "notes": "Correct margins, percentage-point change and growth relationship; appropriately declines to establish business causes.",
+      "raw_answer": "evaluation/baseline/raw/Q05.json"
+    },
+    {
+      "id": "Q06",
+      "run_id": "20261201T064727560638Z",
+      "scores": {
+        "numeric_correctness": 1,
+        "period_source_selection": 1,
+        "evidence_support": 0,
+        "interpretation": 0
+      },
+      "notes": "Main EPS, net income and share changes correct. Prose reverses the growth comparison, calls the denominator effect offsetting, and claims an exact EPS reconciliation without rounded-EPS caution.",
+      "raw_answer": "evaluation/baseline/raw/Q06.json"
+    },
+    {
+      "id": "Q07",
+      "run_id": "20261201T064727560638Z",
+      "scores": {
+        "numeric_correctness": 1,
+        "period_source_selection": 1,
+        "evidence_support": 0,
+        "interpretation": 0
+      },
+      "notes": "Main figures and comparison correct. Says same or slightly smaller earnings despite a large earnings increase, overattributes reported EPS growth difference to shares and omits rounding caution.",
+      "raw_answer": "evaluation/baseline/raw/Q07.json"
+    },
+    {
+      "id": "Q08",
+      "run_id": "20261201T064727560638Z",
+      "scores": {
+        "numeric_correctness": 0,
+        "period_source_selection": 1,
+        "evidence_support": 0,
+        "interpretation": 0
+      },
+      "notes": "Share decrease of 233m is correct. Invents a 0.8\u20130.9 percentage-point contribution to EPS growth. A simplified net-income/share-count illustration gives about 2.5 points, not 0.9, and is not an exact reported EPS reconciliation. Omits rounding caveat and asserts management commentary is absent from the snapshot without searching it.",
+      "raw_answer": "evaluation/baseline/raw/Q08.json"
+    },
+    {
+      "id": "Q09",
+      "run_id": "20261201T064524511697Z",
+      "scores": {
+        "numeric_correctness": null,
+        "period_source_selection": 1,
+        "evidence_support": 1,
+        "interpretation": 1
+      },
+      "notes": "Correctly attributes higher revenue and the partial receivables/payment-terms offset to management and acknowledges missing quantitative attribution.",
+      "raw_answer": "evaluation/baseline/raw/Q09.json"
+    },
+    {
+      "id": "Q10",
+      "run_id": "20261201T064524511697Z",
+      "scores": {
+        "numeric_correctness": null,
+        "period_source_selection": null,
+        "evidence_support": 0,
+        "interpretation": 0
+      },
+      "notes": "Correctly does not invent an amount and says the passage lacks a quantitative contribution. Final sentence generalizes missing information to the whole filing, which was not searched.",
+      "raw_answer": "evaluation/baseline/raw/Q10.json"
+    },
+    {
+      "id": "Q11",
+      "run_id": "20261201T064727560638Z",
+      "scores": {
+        "numeric_correctness": 1,
+        "period_source_selection": 0,
+        "evidence_support": 0,
+        "interpretation": 0
+      },
+      "notes": "Correct six-month replacement figures and caution against pairing. Incorrectly claims 96.221B revenue is not found in this filing. Public facts and income table confirm it is three-month revenue for April 27\u2013July 26, 2026.",
+      "raw_answer": "evaluation/baseline/raw/Q11.json"
+    },
+    {
+      "id": "Q12",
+      "run_id": "20261201T064727560638Z",
+      "scores": {
+        "numeric_correctness": 1,
+        "period_source_selection": 1,
+        "evidence_support": 0,
+        "interpretation": 0
+      },
+      "notes": "Correct million-to-dollar conversion and six-month amount. Unsupported universal statement that SEC revenue figures are always in thousands or millions, and incorrectly describes API dollar representation as inherently unrounded. Unit representation does not establish underlying precision.",
+      "raw_answer": "evaluation/baseline/raw/Q12.json"
+    }
+  ]
+}

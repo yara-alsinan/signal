@@ -1,10 +1,11 @@
 """Offline checks: no credentials loaded and no network requests made."""
 
 import unittest
+from unittest.mock import patch
 
 from agent import run_research
 from parley_client import ParleyError
-from research_tools import execute_tool, get_financial_comparison, get_cash_flow_evidence
+from research_tools import execute_tool, get_financial_comparison, get_cash_flow_evidence, get_topic_evidence
 
 
 def completion(content=None, names=(), finish="stop"):
@@ -29,6 +30,44 @@ class FakeClient:
 
 
 class AgentTests(unittest.TestCase):
+    def test_topic_evidence_validates_locations_and_distinctions(self):
+        margin = get_topic_evidence("profitability")
+        eps = get_topic_evidence("eps")
+        self.assertIn("Blackwell Ultra", margin["quote"])
+        self.assertIn("Gross margin is not operating margin", margin["limitation"])
+        self.assertIn("203 million", eps["quote"])
+        self.assertIn("not the same measure", eps["limitation"])
+        with patch("research_tools.SOURCE") as source:
+            source.read_bytes.return_value = b"changed report"
+            with self.assertRaises(ValueError): get_topic_evidence("eps")
+        self.assertIn("error", execute_tool("get_topic_evidence", '{"topic":"unsupported"}'))
+
+    def test_topic_tool_loop_and_unknown_citation(self):
+        request = completion(names=("get_topic_evidence",))
+        request["choices"][0]["message"]["tool_calls"][0]["function"]["arguments"] = '{"topic":"eps"}'
+        result = run_research("EPS evidence", FakeClient([request, completion("Note 3 provides EPS computation [E3].")]))
+        self.assertIn("E3", result["sources"])
+        with self.assertRaises(ParleyError):
+            run_research("EPS evidence", FakeClient([request, completion("Unsupported source [E9].")]))
+
+    def test_quarter_is_identified_not_mixed_with_six_months(self):
+        result = get_financial_comparison()
+        quarter = result["quarterly_revenue_context"]
+        self.assertEqual(quarter["value"], 96221000000)
+        self.assertEqual(quarter["start"], "2026-04-27")
+        self.assertNotEqual(quarter["start"], result["periods"]["current"][0])
+        self.assertEqual(result["period_labels"]["prior"], "Six months ended 2025-07-27")
+        self.assertEqual(result["period_days"], 182)
+
+    def test_unit_heading_is_verified_not_assumed(self):
+        result = get_financial_comparison()["filing_table_units"]
+        self.assertEqual(result["displayed_six_month_revenue"] * result["multiplier_to_USD"],
+                         result["normalized_revenue_USD"])
+        with patch("research_tools.SOURCE") as source:
+            source.read_text.return_value = "A different report with no verified unit heading"
+            with self.assertRaises(ValueError):
+                get_financial_comparison()
+
     def test_reference_figures(self):
         result = get_financial_comparison()
         self.assertEqual(result["metrics"]["Revenue"]["current"], 177837000000)

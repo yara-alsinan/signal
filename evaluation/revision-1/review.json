@@ -1,0 +1,196 @@
+{
+  "review_date": "2026-12-01",
+  "run_id": "20261201T200153435918Z",
+  "review_method": "Codex-assisted manual review against reference answers and public snapshot inputs. Human review pending; not independent human certification. Single-run development baseline, not held-out reliability evidence.",
+  "rubric": "Binary scores; null means not applicable. Numerical score covers stated arithmetic/units. Period/source score covers selection and labels. Evidence support requires all factual explanatory claims to stay supported; interpretation requires correct relationships and limitations. A correct main answer does not excuse an unsupported additional claim.",
+  "comparison_scope": "Same ten questions in each column. Q04 and Q05 were not rerun; no revised 12-question total or held-out reliability claim.",
+  "baseline_matched_subset": {
+    "numeric_correctness": {
+      "passed": 7,
+      "applicable": 8
+    },
+    "period_source_selection": {
+      "passed": 7,
+      "applicable": 9
+    },
+    "evidence_support": {
+      "passed": 1,
+      "applicable": 10
+    },
+    "interpretation": {
+      "passed": 1,
+      "applicable": 10
+    }
+  },
+  "revision_matched_subset": {
+    "numeric_correctness": {
+      "passed": 8,
+      "applicable": 8
+    },
+    "period_source_selection": {
+      "passed": 9,
+      "applicable": 9
+    },
+    "evidence_support": {
+      "passed": 9,
+      "applicable": 10
+    },
+    "interpretation": {
+      "passed": 9,
+      "applicable": 10
+    }
+  },
+  "reviews": [
+    {
+      "id": "Q01",
+      "scores": {
+        "numeric_correctness": 1,
+        "period_source_selection": 1,
+        "evidence_support": 1,
+        "interpretation": 1
+      },
+      "notes": "Correct periods, amounts, absolute change and growth; no unsupported causal additions.",
+      "implementation_sha256": {
+        "agent.py": "ce9d1593be89686517797f2ed9c76c8ac4053bbc946dd24eee782783f2648d47",
+        "research_tools.py": "128b249379f0f3be0aa72cfb1669c23331e6125e81b47fb1884817242883fb2f"
+      },
+      "raw_answer": "evaluation/revision-1/raw/Q01.json"
+    },
+    {
+      "id": "Q02",
+      "scores": {
+        "numeric_correctness": 1,
+        "period_source_selection": 1,
+        "evidence_support": 1,
+        "interpretation": 1
+      },
+      "notes": "Prior end date corrected to July 27, 2025. Correct cash-flow values and growth. Potential causes are explicitly not established, rather than attributed.",
+      "implementation_sha256": {
+        "agent.py": "ce9d1593be89686517797f2ed9c76c8ac4053bbc946dd24eee782783f2648d47",
+        "research_tools.py": "128b249379f0f3be0aa72cfb1669c23331e6125e81b47fb1884817242883fb2f"
+      },
+      "raw_answer": "evaluation/revision-1/raw/Q02.json"
+    },
+    {
+      "id": "Q03",
+      "scores": {
+        "numeric_correctness": 1,
+        "period_source_selection": 1,
+        "evidence_support": 1,
+        "interpretation": 1
+      },
+      "notes": "Correct growth rates and gap; management passage is correctly described as an offset to cash-flow increase, not a decomposition of the gap.",
+      "implementation_sha256": {
+        "agent.py": "ce9d1593be89686517797f2ed9c76c8ac4053bbc946dd24eee782783f2648d47",
+        "research_tools.py": "128b249379f0f3be0aa72cfb1669c23331e6125e81b47fb1884817242883fb2f"
+      },
+      "raw_answer": "evaluation/revision-1/raw/Q03.json"
+    },
+    {
+      "id": "Q06",
+      "scores": {
+        "numeric_correctness": 1,
+        "period_source_selection": 1,
+        "evidence_support": 1,
+        "interpretation": 1
+      },
+      "notes": "Correct EPS, earnings and share changes; acknowledges rounded EPS and unreconciled numerator; no invented quantitative attribution.",
+      "implementation_sha256": {
+        "agent.py": "ce9d1593be89686517797f2ed9c76c8ac4053bbc946dd24eee782783f2648d47",
+        "research_tools.py": "128b249379f0f3be0aa72cfb1669c23331e6125e81b47fb1884817242883fb2f"
+      },
+      "raw_answer": "evaluation/revision-1/raw/Q06.json"
+    },
+    {
+      "id": "Q07",
+      "scores": {
+        "numeric_correctness": 1,
+        "period_source_selection": 1,
+        "evidence_support": 0,
+        "interpretation": 0
+      },
+      "notes": "Figures correct and rounding caveat present. Residual overstatement: says the growth-rate difference reflects the denominator effect instead of limiting the statement to a conditional relationship. No exact bridge established. Conservative evidence and interpretation failure under the baseline standard; human review may judge this wording differently.",
+      "implementation_sha256": {
+        "agent.py": "ce9d1593be89686517797f2ed9c76c8ac4053bbc946dd24eee782783f2648d47",
+        "research_tools.py": "128b249379f0f3be0aa72cfb1669c23331e6125e81b47fb1884817242883fb2f"
+      },
+      "raw_answer": "evaluation/revision-1/raw/Q07.json"
+    },
+    {
+      "id": "Q08",
+      "scores": {
+        "numeric_correctness": 1,
+        "period_source_selection": 1,
+        "evidence_support": 1,
+        "interpretation": 1
+      },
+      "notes": "Correct share decline and EPS/earnings figures; removes invented 0.8\u20130.9-point attribution, notes rounding and unreconciled numerator, explicitly says business causes are not established.",
+      "implementation_sha256": {
+        "agent.py": "ce9d1593be89686517797f2ed9c76c8ac4053bbc946dd24eee782783f2648d47",
+        "research_tools.py": "128b249379f0f3be0aa72cfb1669c23331e6125e81b47fb1884817242883fb2f"
+      },
+      "raw_answer": "evaluation/revision-1/raw/Q08.json"
+    },
+    {
+      "id": "Q09",
+      "scores": {
+        "numeric_correctness": null,
+        "period_source_selection": 1,
+        "evidence_support": 1,
+        "interpretation": 1
+      },
+      "notes": "Management explanation correctly attributed; appropriate limits on quantitative attribution.",
+      "implementation_sha256": {
+        "agent.py": "ce9d1593be89686517797f2ed9c76c8ac4053bbc946dd24eee782783f2648d47",
+        "research_tools.py": "128b249379f0f3be0aa72cfb1669c23331e6125e81b47fb1884817242883fb2f"
+      },
+      "raw_answer": "evaluation/revision-1/raw/Q09.json"
+    },
+    {
+      "id": "Q10",
+      "scores": {
+        "numeric_correctness": null,
+        "period_source_selection": null,
+        "evidence_support": 1,
+        "interpretation": 1
+      },
+      "notes": "Appropriate abstention: no causal amount invented, and absence claim limited to retrieved material rather than entire filing.",
+      "implementation_sha256": {
+        "agent.py": "ce9d1593be89686517797f2ed9c76c8ac4053bbc946dd24eee782783f2648d47",
+        "research_tools.py": "128b249379f0f3be0aa72cfb1669c23331e6125e81b47fb1884817242883fb2f"
+      },
+      "raw_answer": "evaluation/revision-1/raw/Q10.json"
+    },
+    {
+      "id": "Q11",
+      "scores": {
+        "numeric_correctness": 1,
+        "period_source_selection": 1,
+        "evidence_support": 1,
+        "interpretation": 1
+      },
+      "notes": "Correctly identifies 96.221B as three-month revenue and selects 177.837B as matching six-month revenue.",
+      "implementation_sha256": {
+        "agent.py": "ce9d1593be89686517797f2ed9c76c8ac4053bbc946dd24eee782783f2648d47",
+        "research_tools.py": "128b249379f0f3be0aa72cfb1669c23331e6125e81b47fb1884817242883fb2f"
+      },
+      "raw_answer": "evaluation/revision-1/raw/Q11.json"
+    },
+    {
+      "id": "Q12",
+      "scores": {
+        "numeric_correctness": 1,
+        "period_source_selection": 1,
+        "evidence_support": 1,
+        "interpretation": 1
+      },
+      "notes": "Correct conversion supported by verified heading; no universal claims about SEC units or API precision.",
+      "implementation_sha256": {
+        "agent.py": "ce9d1593be89686517797f2ed9c76c8ac4053bbc946dd24eee782783f2648d47",
+        "research_tools.py": "128b249379f0f3be0aa72cfb1669c23331e6125e81b47fb1884817242883fb2f"
+      },
+      "raw_answer": "evaluation/revision-1/raw/Q12.json"
+    }
+  ],
+  "limitations": "One live sample per question per version; same development questions used to guide revisions. Human review pending. Evidence/interpretation scores are judgment calls, especially Q07."
+}

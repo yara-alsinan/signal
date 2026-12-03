@@ -1,0 +1,108 @@
+{
+  "id": "Q02",
+  "question": "How did six-month operating cash flow change?",
+  "review_status": "unreviewed",
+  "scores": {
+    "numeric_correctness": null,
+    "period_source_selection": null,
+    "evidence_support": null,
+    "interpretation": null
+  },
+  "result": {
+    "answer": "## Verified Changes\n\nOperating cash flow increased $31.6 billion over the six-month periods [F1]:\n- **Six months ended January 27, 2025:** $42.8 billion\n- **Six months ended July 26, 2026:** $74.4 billion\n- **Growth:** 74.0% [F1]\n\n## Evidence and Limits\n\nManagement attributes the increase to two factors [E1]:\n1. **Higher revenue** \u2014 a primary driver\n2. **Extended payment terms on large multi-quarter agreements** \u2014 a partial offset that reduced cash collection in the period\n\nRevenue grew 95.8% [F1], significantly outpacing the 74.0% operating cash-flow growth. The 21.9 percentage-point difference reflects the timing gap: sales recognized in the period but cash not yet received due to those extended customer payment terms [E1].\n\nThe passage does not quantify each factor's individual contribution or decompose other working-capital changes.\n\n## Open Questions\n\nFor a full explanation of the growth-rate gap, you would need detail on the specific dollar impact of extended payment terms, inventory changes, and other operating adjustments\u2014not provided in this summary.",
+    "sources": {
+      "E1": {
+        "source_id": "E1",
+        "source_url": "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000075/nvda-20260726.htm",
+        "section": "Management's Discussion and Analysis / Liquidity and Capital Resources",
+        "quote": "Cash provided by operating activities increased in the first half of fiscal year 2027 compared to the first half of fiscal year 2026 due to higher revenue, partially offset by an increase in accounts receivable due to extended payment terms on large multi-quarter agreements with certain investment-grade customers.",
+        "evidence_type": "management_explanation",
+        "limitation": "This is management's explanation of the cash-flow increase. This passage alone does not quantify each driver's contribution or fully explain the difference between revenue growth and operating cash-flow growth.",
+        "retrieval_method": "One curated, previously identified passage; not full-document search."
+      },
+      "F1": {
+        "source_id": "F1",
+        "source_url": "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000075/nvda-20260726.htm",
+        "accession": "0001045810-26-000075",
+        "scope": "Fixed historical filing dated 2026-08-26; not a live refresh.",
+        "periods": {
+          "prior": [
+            "2025-01-27",
+            "2025-07-27"
+          ],
+          "current": [
+            "2026-01-26",
+            "2026-07-26"
+          ]
+        },
+        "metrics": {
+          "Revenue": {
+            "prior": 90805000000,
+            "current": 177837000000,
+            "unit": "USD",
+            "growth_percent": 95.84494245911569
+          },
+          "Operating cash flow": {
+            "prior": 42779000000,
+            "current": 74421000000,
+            "unit": "USD",
+            "growth_percent": 73.9661983683583
+          },
+          "Operating income": {
+            "prior": 50078000000,
+            "current": 117270000000,
+            "unit": "USD",
+            "growth_percent": 134.17468748751946
+          },
+          "Net income": {
+            "prior": 45197000000,
+            "current": 118010000000,
+            "unit": "USD",
+            "growth_percent": 161.10140053543375
+          },
+          "Diluted EPS": {
+            "prior": 1.84,
+            "current": 4.85,
+            "unit": "USD/shares",
+            "growth_percent": 163.58695652173913,
+            "absolute_change": 3.01
+          },
+          "Diluted weighted-average shares": {
+            "prior": 24571000000,
+            "current": 24338000000,
+            "unit": "shares",
+            "growth_percent": -0.9482723535875626,
+            "absolute_change": -233000000,
+            "change_in_millions_of_shares": -233.0
+          }
+        },
+        "revenue_minus_cash_flow_growth_percentage_points": 21.87874409075738,
+        "operating_margin_percent": {
+          "prior": 55.14894554264633,
+          "current": 65.94240793535654
+        },
+        "operating_margin_change_percentage_points": 10.793462392710211,
+        "display_values": {
+          "revenue_growth": "95.8%",
+          "operating_cash_flow_growth": "74.0%",
+          "diluted_share_count_change": "-233 million shares"
+        },
+        "learning_note": "Revenue records sales recognized during a period. Operating cash flow records cash generated or used by business operations. Recognizing a sale and receiving cash can happen at different times, so the two measures can grow at different rates. Operating cash flow also reflects operating payments and other adjustments.",
+        "limitation": "Figures show changes, not their causes. EPS uses reported rounded values."
+      }
+    },
+    "trace": [
+      {
+        "tool": "get_cash_flow_evidence",
+        "ok": true
+      },
+      {
+        "tool": "get_financial_comparison",
+        "ok": true
+      }
+    ],
+    "total_tokens": 3672,
+    "model_requests": 2
+  },
+  "status": "answer_returned"
+}

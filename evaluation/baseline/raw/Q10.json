@@ -1,0 +1,34 @@
+{
+  "id": "Q10",
+  "question": "Exactly how much of the revenue versus operating cash-flow growth-rate gap did longer payment terms cause?",
+  "review_status": "unreviewed",
+  "scores": {
+    "numeric_correctness": null,
+    "period_source_selection": null,
+    "evidence_support": null,
+    "interpretation": null
+  },
+  "result": {
+    "answer": "## Verified Changes\n\nI retrieved the management explanation of the cash-flow increase.\n\n## Evidence and Limits\n\nManagement states that operating cash flow increased due to higher revenue, \"partially offset by an increase in accounts receivable due to extended payment terms on large multi-quarter agreements with certain investment-grade customers\" [E1].\n\n**However, this passage does not quantify the numerical contribution of longer payment terms.** It identifies extended terms as *a* headwind offsetting part of the revenue-driven increase, but provides no dollar figure or percentage attribution.\n\n## Open Questions\n\nTo answer your question precisely, we would need:\n- The dollar amount of the accounts receivable increase attributable to payment term extensions\n- The comparable operating cash-flow figures for both periods\n- Possibly a bridge reconciliation in management's discussion\n\nThis summary filing does not provide the granular working-capital decomposition required to isolate the exact contribution of payment terms to the revenue\u2013operating cash-flow growth-rate gap.",
+    "sources": {
+      "E1": {
+        "source_id": "E1",
+        "source_url": "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000075/nvda-20260726.htm",
+        "section": "Management's Discussion and Analysis / Liquidity and Capital Resources",
+        "quote": "Cash provided by operating activities increased in the first half of fiscal year 2027 compared to the first half of fiscal year 2026 due to higher revenue, partially offset by an increase in accounts receivable due to extended payment terms on large multi-quarter agreements with certain investment-grade customers.",
+        "evidence_type": "management_explanation",
+        "limitation": "This is management's explanation of the cash-flow increase. This passage alone does not quantify each driver's contribution or fully explain the difference between revenue growth and operating cash-flow growth.",
+        "retrieval_method": "One curated, previously identified passage; not full-document search."
+      }
+    },
+    "trace": [
+      {
+        "tool": "get_cash_flow_evidence",
+        "ok": true
+      }
+    ],
+    "total_tokens": 2911,
+    "model_requests": 2
+  },
+  "status": "answer_returned"
+}

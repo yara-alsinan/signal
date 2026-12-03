@@ -2,7 +2,7 @@
 
 Defined before adding or tuning an AI model. Fixed historical source, not current market analysis.
 These reference answers were checked against the saved SEC figures and relevant filing text
-during the guided development session. User review remains pending. No model has been scored.
+during the guided development session. Human review remains pending. A single-run baseline has now been scored with Codex assistance; see `evaluation/baseline/review.json` and `evaluation/baseline/scores.csv`. Original successes and failures are retained under `evaluation/baseline/raw/`. This is not independent human certification or a held-out benchmark.
 
 ## Fixed source
 
