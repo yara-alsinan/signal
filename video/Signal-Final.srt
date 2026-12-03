@@ -1,0 +1,215 @@
+1
+00:00:00,000 --> 00:00:04,779
+This is Signal, Yara Alsinan's individual final project: a focused company research
+
+2
+00:00:04,779 --> 00:00:07,964
+pilot combining reproducible financial calculations with inspectable evidence.
+
+3
+00:00:10,000 --> 00:00:13,611
+Company research involves repeatedly locating figures, matching periods, calculating changes, and checking
+
+4
+00:00:13,611 --> 00:00:17,222
+explanations. Signal brings those steps into one local workflow for individual investors
+
+5
+00:00:17,222 --> 00:00:20,834
+and students. It builds on Stock Sense by investigating the company behind
+
+6
+00:00:20,834 --> 00:00:24,445
+the stock. Reduced research effort is the intended value, rather than a
+
+7
+00:00:24,445 --> 00:00:25,047
+measured outcome.
+
+8
+00:00:30,000 --> 00:00:33,154
+Streamlit provides the interface. A bounded Python agent calls Claude Haiku four
+
+9
+00:00:33,154 --> 00:00:36,308
+point five through MIT Parley. The model chooses among financial comparison, cash
+
+10
+00:00:36,308 --> 00:00:39,462
+flow evidence, and topic evidence tools. Python performs the calculations. SQLite saves
+
+11
+00:00:39,462 --> 00:00:42,616
+answers and their source payloads. The pilot uses saved SEC company facts
+
+12
+00:00:42,616 --> 00:00:45,769
+and NVIDIA's August twenty sixth, twenty twenty six filing, comparing two six
+
+13
+00:00:45,769 --> 00:00:48,135
+month periods. It does not train a new model.
+
+14
+00:00:53,000 --> 00:00:56,510
+The financial code requires the filing accession, dates, form, and units to
+
+15
+00:00:56,510 --> 00:01:00,020
+match before calculating changes. Evidence tools check curated passages against a source
+
+16
+00:01:00,020 --> 00:01:03,530
+hash and text location. The agent permits at most four model requests
+
+17
+00:01:03,530 --> 00:01:07,040
+and six tool calls per question. Source ID checks ensure references were
+
+18
+00:01:07,040 --> 00:01:10,550
+retrieved, but do not prove every explanatory claim. SQLite retains original research
+
+19
+00:01:10,550 --> 00:01:14,061
+and prevents duplicates when an identical answer and sources are saved again.
+
+20
+00:01:16,000 --> 00:01:19,711
+Here is the actual working interface. Summary cards show Python calculated revenue,
+
+21
+00:01:19,711 --> 00:01:23,423
+cash flow, and operating margin. Five questions cover financial comparisons, management's explanation,
+
+22
+00:01:23,423 --> 00:01:27,134
+and an amount the evidence cannot quantify. This video uses captured app
+
+23
+00:01:27,134 --> 00:01:30,536
+screens and saved live results, without making a new paid request.
+
+24
+00:01:31,000 --> 00:01:34,483
+For the supported question, Signal attributes the cash flow increase to management's
+
+25
+00:01:34,483 --> 00:01:37,966
+explanation: higher revenue, partially offset by increased receivables associated with longer payment
+
+26
+00:01:37,966 --> 00:01:41,449
+terms. The expandable source exposes the actual passage and SEC link. The
+
+27
+00:01:41,449 --> 00:01:44,932
+answer distinguishes that statement from a quantified explanation of the difference between
+
+28
+00:01:44,932 --> 00:01:46,674
+revenue growth and cash flow growth.
+
+29
+00:01:51,000 --> 00:01:55,215
+Now ask exactly how much of that growth rate gap longer payment
+
+30
+00:01:55,215 --> 00:01:59,430
+terms caused. Signal says the retrieved material does not establish this. The
+
+31
+00:01:59,430 --> 00:02:03,645
+same passage does not provide a dollar amount or percentage point contribution.
+
+32
+00:02:03,645 --> 00:02:07,860
+That is an appropriate abstention, rather than a missing calculation: computing the
+
+33
+00:02:07,860 --> 00:02:10,319
+overall gap would not establish its cause.
+
+34
+00:02:11,000 --> 00:02:14,654
+Completed research saves locally with its original answer and sources. Reopening from
+
+35
+00:02:14,654 --> 00:02:18,308
+SQLite uses no model request, and works after an app restart. Filing
+
+36
+00:02:18,308 --> 00:02:21,962
+dates remain visible. Saved answers stay labeled unreviewed, because storing an answer
+
+37
+00:02:21,962 --> 00:02:24,398
+does not certify that its claims are correct.
+
+38
+00:02:26,000 --> 00:02:30,627
+Following midpoint feedback, we completed all twelve reference tasks and retained failures.
+
+39
+00:02:30,627 --> 00:02:35,253
+The model once said twenty three million fewer shares instead of two
+
+40
+00:02:35,253 --> 00:02:39,880
+hundred thirty three million. Python now supplies exact changes. We added topic
+
+41
+00:02:39,880 --> 00:02:44,506
+evidence and saved history, but later live review still found attribution errors.
+
+42
+00:02:46,000 --> 00:02:49,360
+On the same ten development questions, numerical correctness improved from seven of
+
+43
+00:02:49,360 --> 00:02:52,720
+eight applicable tasks to eight of eight. Period and source selection improved
+
+44
+00:02:52,720 --> 00:02:56,080
+from seven of nine to nine of nine. Evidence support improved from
+
+45
+00:02:56,080 --> 00:02:59,439
+one of ten to nine of ten. These are assistant reviewed, single
+
+46
+00:02:59,439 --> 00:03:02,799
+run results, not independent or held out accuracy. They precede the later
+
+47
+00:03:02,799 --> 00:03:05,319
+topic evidence expansion. Twenty three automated checks also pass.
+
+48
+00:03:11,000 --> 00:03:14,592
+Automated SEC access returned four oh three, so live refresh remains unverified.
+
+49
+00:03:14,592 --> 00:03:18,184
+The app offers a labeled metadata file import fallback. It validates company
+
+50
+00:03:18,184 --> 00:03:21,776
+and filing structure, preserves earlier research, and flags other filings. Neither path
+
+51
+00:03:21,776 --> 00:03:24,769
+automatically analyzes a new filing. The research snapshot stays pinned.
+
+52
+00:03:26,000 --> 00:03:29,934
+Signal demonstrates a working research pilot with saved history and visible evidence.
+
+53
+00:03:29,934 --> 00:03:33,869
+Interpretation errors remain. Reliable new filing analysis and independent evaluation are future
+
+54
+00:03:33,869 --> 00:03:34,197
+work.

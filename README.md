@@ -4,9 +4,29 @@
 
 Signal helps individuals identify financial changes worth investigating and inspect the evidence behind them. This focused prototype researches NVIDIA using a saved SEC filing, Python calculations, and Claude Haiku 4.5 through MIT Parley.
 
-Built by Yara Alsinan for MIT 1.125. Final candidate updated December 2, 2026. The video section below still contains the midpoint video until the final video is produced.
+Built by Yara Alsinan for MIT 1.125. Final pilot updated December 3, 2026. Final presentation below; midpoint video retained as an archive.
 
-## Midpoint video
+## Final video (3:35)
+
+[Watch or download the final video](https://github.com/yara-alsinan/signal/raw/refs/heads/main/video/Signal-Final.mp4) · [Video file](video/Signal-Final.mp4) · [Transcript](video/Signal-Final-Transcript.txt) · [English subtitles](video/Signal-Final.srt)
+
+The final walkthrough uses disclosed synthetic narration, implementation excerpts and actual screenshots of saved live results. It demonstrates a supported explanation, an honest unknown and persistent history. It reports development evaluation with its scope and limitations, including remaining interpretation errors and blocked automated SEC access. It is a narrated screenshot walkthrough, not a new live screen recording. The demonstrated implementation is commit `4d2c474`; subsequent changes in this delivery add video and documentation only.
+
+| Time | Topic |
+| --- | --- |
+| 0:00 | Introduction and problem |
+| 0:30 | Architecture and dataset |
+| 0:53 | Important implementation code |
+| 1:16 | App overview |
+| 1:31 | Supported management explanation |
+| 1:51 | Honest unknown |
+| 2:11 | Persistent research history |
+| 2:26 | Progress since midpoint and error correction |
+| 2:46 | Development evaluation results |
+| 3:11 | Manual metadata workflow and access limitation |
+| 3:26 | Conclusion and remaining work |
+
+## Midpoint video (archive)
 
 [Watch or download the four-minute walkthrough](https://github.com/yara-alsinan/signal/raw/refs/heads/main/video/Signal-Midpoint.mp4) · [Video file](video/Signal-Midpoint.mp4) · [Transcript](video/Signal-Midpoint-Transcript.txt) · [English subtitles](video/Signal-Midpoint.srt)
 

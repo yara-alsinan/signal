@@ -1,0 +1,39 @@
+SIGNAL — FINAL PROJECT WALKTHROUGH
+Yara Alsinan · MIT 1.125 · December 3, 2026
+Synthetic narration: macOS Samantha. Visuals: slides, actual app screenshots, shortened code excerpts. This is not a live screen recording.
+
+00:00:00–00:00:10 | Final project: Signal
+This is Signal, Yara Alsinan's individual final project: a focused company research pilot combining reproducible financial calculations with inspectable evidence.
+
+00:00:10–00:00:30 | Problem and value: Help people investigate financial changes
+Company research involves repeatedly locating figures, matching periods, calculating changes, and checking explanations. Signal brings those steps into one local workflow for individual investors and students. It builds on Stock Sense by investigating the company behind the stock. Reduced research effort is the intended value, rather than a measured outcome.
+
+00:00:30–00:00:53 | Technology: Architecture and public data
+Streamlit provides the interface. A bounded Python agent calls Claude Haiku four point five through MIT Parley. The model chooses among financial comparison, cash flow evidence, and topic evidence tools. Python performs the calculations. SQLite saves answers and their source payloads. The pilot uses saved SEC company facts and NVIDIA's August twenty sixth, twenty twenty six filing, comparing two six month periods. It does not train a new model.
+
+00:00:53–00:01:16 | Implementation: Code controls calculations and evidence
+The financial code requires the filing accession, dates, form, and units to match before calculating changes. Evidence tools check curated passages against a source hash and text location. The agent permits at most four model requests and six tool calls per question. Source ID checks ensure references were retrieved, but do not prove every explanatory claim. SQLite retains original research and prevents duplicates when an identical answer and sources are saved again.
+
+00:01:16–00:01:31 | Demonstration: Demo: working interface
+Here is the actual working interface. Summary cards show Python calculated revenue, cash flow, and operating margin. Five questions cover financial comparisons, management's explanation, and an amount the evidence cannot quantify. This video uses captured app screens and saved live results, without making a new paid request.
+
+00:01:31–00:01:51 | Demonstration: Demo: supported explanation
+For the supported question, Signal attributes the cash flow increase to management's explanation: higher revenue, partially offset by increased receivables associated with longer payment terms. The expandable source exposes the actual passage and SEC link. The answer distinguishes that statement from a quantified explanation of the difference between revenue growth and cash flow growth.
+
+00:01:51–00:02:11 | Demonstration: Demo: honest unknown
+Now ask exactly how much of that growth rate gap longer payment terms caused. Signal says the retrieved material does not establish this. The same passage does not provide a dollar amount or percentage point contribution. That is an appropriate abstention, rather than a missing calculation: computing the overall gap would not establish its cause.
+
+00:02:11–00:02:26 | Demonstration: Demo: persistent history
+Completed research saves locally with its original answer and sources. Reopening from SQLite uses no model request, and works after an app restart. Filing dates remain visible. Saved answers stay labeled unreviewed, because storing an answer does not certify that its claims are correct.
+
+00:02:26–00:02:46 | Evidence and testing: Progress since midpoint
+Following midpoint feedback, we completed all twelve reference tasks and retained failures. The model once said twenty three million fewer shares instead of two hundred thirty three million. Python now supplies exact changes. We added topic evidence and saved history, but later live review still found attribution errors.
+
+00:02:46–00:03:11 | Results and limits: Development evaluation showed improvement
+On the same ten development questions, numerical correctness improved from seven of eight applicable tasks to eight of eight. Period and source selection improved from seven of nine to nine of nine. Evidence support improved from one of ten to nine of ten. These are assistant reviewed, single run results, not independent or held out accuracy. They precede the later topic evidence expansion. Twenty three automated checks also pass.
+
+00:03:11–00:03:26 | Refresh limitation: Demo: manual metadata workflow
+Automated SEC access returned four oh three, so live refresh remains unverified. The app offers a labeled metadata file import fallback. It validates company and filing structure, preserves earlier research, and flags other filings. Neither path automatically analyzes a new filing. The research snapshot stays pinned.
+
+00:03:26–00:03:35 | Conclusion: A focused, inspectable research pilot
+Signal demonstrates a working research pilot with saved history and visible evidence. Interpretation errors remain. Reliable new filing analysis and independent evaluation are future work.
