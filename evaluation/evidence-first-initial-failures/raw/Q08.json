@@ -1,0 +1,20 @@
+{
+  "id": "Q08",
+  "question": "What happened to the weighted-average diluted share count alongside EPS? Explain the arithmetic relationship and any limits on explaining why it changed.",
+  "implementation_sha256": {
+    "agent.py": "c94154d5afb16ed9b7f5e9ec5df4b74d3ad4db4c5622a60f2bb955f0039f126f",
+    "research_tools.py": "4204c080cb8bb3e3cf98f179b0ea31a793141256cdf3a6abd06cf4770560fc57",
+    "filing_search.py": "896683bdd0ded1d04c06f72f8cbee6954aa72f4e7bc1f20372927e1e872a3486",
+    "compare_nvidia.py": "1d442cbeabe41e83d0f6508432d31c0504cc5f6da63e242197dd58a5cd1c652b",
+    "evidence_answer.py": "d52234ac4d925ebc1683184ecb3dbf33db93d1cd174079e1ced674549e14b9e8"
+  },
+  "review_status": "unreviewed",
+  "scores": {
+    "numeric_correctness": null,
+    "period_source_selection": null,
+    "evidence_support": null,
+    "interpretation": null
+  },
+  "status": "research_failed",
+  "error": "No accepted answer. Review access, response format or research limits. No automatic retry."
+}

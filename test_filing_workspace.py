@@ -40,9 +40,10 @@ class WorkspaceReportTests(unittest.TestCase):
    def complete(self,messages,tools,first=False):
     self.offered=[t['function']['name'] for t in tools]
     return super().complete(messages,tools,first)
-  client=WorkspaceClient([request,completion('Reported concentration risk [%s].'%source)])
+  client=WorkspaceClient([request,completion(json.dumps({'finding_ids':[],'evidence':[{'source_id':source,'passage_index':0}],'conclusion':'partial'}))])
   result=run_research('What changed in customer concentration?',client,workspace=workspace)
-  self.assertEqual(client.offered,['search_filing'])
+  self.assertEqual(client.offered,['search_filing','submit_evidence_selection'])
+  self.assertNotIn('get_financial_comparison',client.offered)
   self.assertEqual(result['filing_context']['filed'],'2026-11-25')
   rid=save_research('Question',result,self.db);saved=load_research(rid,self.db)['result']
   self.assertEqual(saved['filing_context']['accession'],NEW)

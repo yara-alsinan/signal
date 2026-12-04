@@ -9,7 +9,9 @@ from test_parley import ENDPOINT, MODEL, NoRedirects, load_local_key
 
 
 class ParleyError(Exception):
-    pass
+    def __init__(self, message, *, category="research_failed"):
+        super().__init__(message)
+        self.category = category
 
 
 class ParleyClient:
@@ -29,9 +31,9 @@ class ParleyClient:
             with build_opener(NoRedirects()).open(request, timeout=60) as response:
                 data = json.load(response)
         except HTTPError as error:
-            raise ParleyError("Parley returned HTTP %s. No raw error or credentials displayed." % error.code) from None
+            raise ParleyError("Parley returned HTTP %s. No raw error or credentials displayed." % error.code, category="http_%d" % error.code) from None
         except (URLError, TimeoutError, socket.timeout, OSError):
-            raise ParleyError("Parley connection failed or timed out. No automatic retry was made.") from None
+            raise ParleyError("Parley connection failed or timed out. No automatic retry was made.", category="connection_failed") from None
         except ValueError:
             raise ParleyError("Parley returned an unreadable response.") from None
         if not isinstance(data, dict) or not data.get("choices"):

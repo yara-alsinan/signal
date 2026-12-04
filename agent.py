@@ -8,6 +8,7 @@ from typing import Any
 from parley_client import ParleyClient, ParleyError
 from research_tools import TOOLS, execute_tool
 from test_parley import MODEL
+from evidence_answer import SELECTION_SYSTEM, SELECTION_TOOL, assemble_answer
 
 
 DEFAULT_QUESTION = "Did operating cash flow keep pace with revenue growth, and what explanation does management give?"
@@ -108,20 +109,21 @@ The selected report is not necessarily the latest available filing. Use its exac
 """
 
 
-def run_research(question, client, on_event=None, *, workspace=None):
+def run_research(question, client, on_event=None, *, workspace=None, evidence_first=True):
     if not isinstance(question, str) or not 3 <= len(question.strip()) <= 1200:
         raise ValueError("A research question must contain 3–1200 characters.")
-    system = SYSTEM
+    system = SELECTION_SYSTEM if evidence_first else SYSTEM
     tools = TOOLS
     if workspace is not None:
-        system = WORKSPACE_SYSTEM + "\nSelected report: " + json.dumps({k: workspace[k] for k in ("accession", "form", "filed", "report_date")})
+        system = (SELECTION_SYSTEM if evidence_first else WORKSPACE_SYSTEM) + "\nSelected report (search only; no baseline calculations): " + json.dumps({k: workspace[k] for k in ("accession", "form", "filed", "report_date")})
         tools = [t for t in TOOLS if t["function"]["name"] == "search_filing"]
     messages = [{"role": "system", "content": system}, {"role": "user", "content": question}]
     sources, trace = {}, []
     tokens = 0
     calls = 0
     for turn in range(4):
-        data = client.complete(messages, tools, first=(turn == 0))
+        offered_tools = tools + [SELECTION_TOOL] if evidence_first and sources else tools
+        data = client.complete(messages, offered_tools, first=(turn == 0))
         usage = data.get("usage", {})
         used = usage.get("total_tokens", 0) if isinstance(usage, dict) else 0
         if isinstance(used, int) and not isinstance(used, bool):
@@ -146,8 +148,24 @@ def run_research(question, client, on_event=None, *, workspace=None):
                 except (KeyError, TypeError):
                     raise ParleyError("Malformed tool call; research stopped.") from None
             messages.append({"role": "assistant", "content": None, "tool_calls": clean_calls})
+            # Execute all read-only retrievals before validating a selection returned
+            # in the same batch. This accepts provider batching, never assumed sources.
+            clean_calls.sort(key=lambda item:item['function']['name']=='submit_evidence_selection')
+            if evidence_first and sum(c['function']['name']=='submit_evidence_selection' for c in clean_calls)>1:
+                raise ParleyError('Only one selection may finish a research request.', category='selection_multiple')
             for call in clean_calls:
                 name = call["function"]["name"]
+                if name == "submit_evidence_selection" and evidence_first:
+                    if not sources:
+                        raise ParleyError("Selection requires retrieved evidence.", category="selection_no_sources")
+                    try:
+                        rendered = assemble_answer(call["function"]["arguments"], sources, question)
+                    except (ValueError, KeyError, TypeError, IndexError):
+                        raise ParleyError("No usable source material was available.", category="selection_no_sources") from None
+                    trace.append({"tool":"submit_evidence_selection","ok":True})
+                    if on_event: on_event("submit_evidence_selection")
+                    return {**rendered,"sources":sources,"trace":trace,"total_tokens":tokens,"model_requests":turn+1,
+                            "filing_context":{k:workspace[k] for k in ("accession","form","filed","report_date")} if workspace is not None else {"accession":"0001045810-26-000075","filed":"2026-08-26"}}
                 result: dict[str, Any]
                 if workspace is None:
                     result = execute_tool(name, call["function"]["arguments"])
@@ -176,10 +194,18 @@ def run_research(question, client, on_event=None, *, workspace=None):
         answer = message.get("content")
         if not isinstance(answer, str) or not answer.strip():
             raise ParleyError("No text answer returned.")
-        citations = set(re.findall(r"\[([A-Z]\d+)\]", answer))
-        if not citations or not citations.issubset(sources):
-            raise ParleyError("Answer has missing or unreturned source references; review needed.")
-        return {"answer": answer, "sources": sources, "trace": trace,
+        rendered = {}
+        if evidence_first:
+            try:
+                rendered = assemble_answer(answer, sources, question)
+            except (ValueError, KeyError, TypeError, IndexError):
+                raise ParleyError("No usable source material was available.", category="selection_no_sources") from None
+            answer = rendered.pop("answer")
+        else:
+            citations = set(re.findall(r"\[([A-Z]\d+)\]", answer))
+            if not citations or not citations.issubset(sources):
+                raise ParleyError("Answer has missing or unreturned source references; review needed.")
+        return {"answer": answer, **rendered, "sources": sources, "trace": trace,
                 "total_tokens": tokens, "model_requests": turn + 1,
                 "filing_context": {k: workspace[k] for k in ("accession", "form", "filed", "report_date")} if workspace is not None else {"accession": "0001045810-26-000075", "filed": "2026-08-26"}}
     raise ParleyError("Four-request limit reached before a final answer. No further requests made.")
@@ -206,7 +232,7 @@ def main():
         if source.get("quote"):
             print("Evidence passage:", source["quote"])
     print("\nModel:", MODEL, "/ Requests:", result["model_requests"], "/ Tokens:", result["total_tokens"])
-    print("Citation IDs checked; numerical and semantic answer accuracy still need review.")
+    print("Evidence-first: findings rendered in Python; quotations copied from retrieved tools. Relevance and completeness still require review.")
     return 0
 
 

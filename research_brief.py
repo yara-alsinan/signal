@@ -35,6 +35,9 @@ def brief_html(question, result, saved_at=None):
     context = result.get('filing_context', {'filed':'2026-08-26'})
     exported = datetime.now(timezone.utc).isoformat()
     flags = ''.join('<p><strong>Needs review:</strong> %s</p>' % e(w) for w in review_warnings(answer, sources))
+    if result.get('answer_format') == 'evidence_first_v1':
+        method = 'A retrieved-evidence fallback was used because the AI selection format could not be used.' if result.get('selection_method') == 'fallback_from_retrieved_tools' else 'The AI selected finding IDs and whole passages.'
+        flags += '<p class="small">Evidence-first format: %s Python rendered the numbers, copied quotations and source limits. Selection relevance and completeness still require review.</p>' % method
     return '''<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Signal research brief</title>
 <style>body{font:16px/1.65 system-ui,sans-serif;color:#17253c;max-width:960px;margin:45px auto;padding:0 24px}h1{color:#236b61}h2{margin-top:32px}section{border-top:1px solid #ddd;padding:16px 0}blockquote{white-space:pre-wrap;border-left:3px solid #236b61;margin-left:0;padding-left:18px}.answer{white-space:pre-wrap}.small{font-size:12px;color:#52617a;overflow-wrap:anywhere}table{border-collapse:collapse;width:100%%;font-size:13px}td,th{padding:9px;border-bottom:1px solid #ddd;text-align:left}@media print{body{margin:15px}section{break-inside:avoid}}</style>
 <h1>Signal · Research brief</h1><p><strong>Question:</strong> %s</p><p class="small">NVIDIA research filing · %s · Saved answer: %s · Exported: %s</p>

@@ -1,0 +1,36 @@
+{
+  "source_runs": [
+    "20261204T023237585376Z",
+    "20261204T023335043361Z"
+  ],
+  "implementation_sha256": {
+    "agent.py": "8f7b50ceebddd4453c6ce83996a8380ebb17d17ba9609131436ce3a9e2c002e4",
+    "research_tools.py": "4204c080cb8bb3e3cf98f179b0ea31a793141256cdf3a6abd06cf4770560fc57",
+    "filing_search.py": "896683bdd0ded1d04c06f72f8cbee6954aa72f4e7bc1f20372927e1e872a3486",
+    "compare_nvidia.py": "1d442cbeabe41e83d0f6508432d31c0504cc5f6da63e242197dd58a5cd1c652b",
+    "evidence_answer.py": "4c3d964c76e3d57fa878a25bd4afb9123d49d8c048e6c1fb950f188046a8997c"
+  },
+  "all_code_hashes_match": true,
+  "source_output_sha256": {
+    "Q01.json": "036ea3b8d3840925f1c137a0b422549b3092f5805b2acc0a79e7bd08223d87da",
+    "Q02.json": "60a0d23ea83269a54ee9817a6e52500ce77e7f8b6a9099bea612ff97665a1d65",
+    "Q03.json": "24c158504efd3e6c87b800efd9e5b1d7f98bfe200fbe7b88077ee909db3f040e",
+    "Q04.json": "043ead36bbc492955f8f6edd598d067c5d935a3afbbd3422c9d7b99356a9f510",
+    "Q05.json": "4033e25f274349953af885ea9b785dc1f80cf09b716fa483700056b502863672",
+    "Q06.json": "521b20d7b89d91423e7a12620764f1ac9fa685a4c842054e1e7ffce165ae86a5",
+    "Q07.json": "781fe72099ae98c02f150e36871ff06f5ec37f044574229d781dd64c65062a8c",
+    "Q08.json": "9f552ba7311a7e9087109d35a1d2a8c047e87e6408fc129b7967e4385be70d8e",
+    "Q09.json": "7f5eee06e3fdca145df1c733cb70705acbc221ebff4328ffb7053275d5d895c2",
+    "Q10.json": "3428c35fbb914e491caeda82c50495d8ee448851dd1892d306be93c29230fec5",
+    "Q11.json": "6869aa398545dd6a56292e4b3cd2102fcacfedb25343f5a5853fd4b897078922",
+    "Q12.json": "6990aeb60982d3fa05775e0259f09aa8dbf8377c69e5fb4bd09798314779e176"
+  },
+  "post_capture_changes": [
+    {
+      "file": "evidence_answer.py",
+      "change": "Replace an incorrect AI-provenance label with neutral retrieved-material wording; no calculation, quote selection or fallback logic changed.",
+      "current_sha256": "026a2687192036556cd947d9365858b18e517a014648cd249d3cd285fe671d2a",
+      "verification": "Offline regression tests passed. No post-label live score upgrade claimed."
+    }
+  ]
+}

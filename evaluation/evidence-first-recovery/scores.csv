@@ -1,0 +1,13 @@
+id,numeric_correctness,period_source_selection,evidence_support,interpretation,notes
+Q01,1,1,1,1,"Correct revenue values, absolute change and growth; exact six-month dates. Answer assembled from retrieved F1 through the labeled fallback."
+Q02,1,1,1,1,"Correct cash-flow values, absolute change and growth. Removes the unsupported widening-over-time claim."
+Q03,1,1,1,1,Correct growth rates and gap; exact E1 quote and explicit limitation. Does not attribute a quantified growth-rate gap to payment terms.
+Q04,1,1,1,1,Correct operating-income figures and growth; no unsupported additional business explanation.
+Q05,1,1,1,1,"Correct operating-margin change and explicit decomposition limit. No E2 was retrieved in this run, so the answer gives figures/limits rather than an invented R&D or gross-margin explanation."
+Q06,1,1,1,1,Correct reported EPS and rounding caveat; no reversed comparison or extra unsupported causal sentence. No E3 retrieved for this numeric-only question.
+Q07,1,1,1,1,Correct EPS versus income growth and 2.5-point difference with rounding/attribution limits. Exact E3 passages retained; no exact share-count causal bridge asserted.
+Q08,1,1,1,1,Correct 233-million weighted-average share decline and conditional denominator relationship. E3 quote and limit distinguish the separate 203-million repurchase disclosure.
+Q09,,1,1,1,Exact attributed management passage and source limit answer the supported explanation question.
+Q10,,,0,0,"Correctly withholds the requested causal amount and quotes E1 with its limits. However, the header wrongly calls the assessment AI-generated although fallback classification is performed by Python. Conservative whole-answer evidence/interpretation failure for this method-provenance claim. The label was corrected after capture, without changing this score."
+Q11,1,1,1,1,"Correctly distinguishes three-month revenue from six-month cash flow, supplies matching figures and exact dates. No invented fiscal labels. Extra E1 quote is not needed for this task but is accurately attributed and limited."
+Q12,1,1,1,1,Correct verified table heading and million-to-USD conversion.

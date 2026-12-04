@@ -2,7 +2,7 @@
 
 **The agentic research arm of Stock Sense.**
 
-Signal helps individuals identify financial changes worth investigating and inspect the evidence behind them. This focused prototype researches NVIDIA using a saved SEC filing, Python calculations, and Claude Haiku 4.5 through MIT Parley.
+Signal helps individuals identify financial changes worth investigating and inspect the evidence behind them. This focused prototype researches NVIDIA using a saved SEC filing, Python calculations, and Claude Haiku 4.5 through MIT Parley. New research defaults to evidence-first answers: the model selects findings and whole passages, while Python renders the financial wording, exact quotations and source limits.
 
 Built by Yara Alsinan for MIT 1.125. Final pilot updated December 3, 2026. Final presentation below; midpoint video retained as an archive.
 
@@ -25,6 +25,16 @@ Signal connects a historical market observation to company filing evidence, a re
 - **Selected-report research:** imported reports use their own search-only agent context. The baseline calculation tool is not offered, avoiding accidental substitution of old numbers. Saved answers and exported briefs retain the selected report's date and accession. Importing a report does not recalculate the baseline financial charts.
 - **Compare two filings:** inspect ranked excerpts for the same topic side by side and view candidate text differences. This is not full section alignment or verified disclosure-change detection: differences can arise from retrieval. No unsupported cross-period numerical growth is calculated.
 - **Research briefs:** download the answer, applicable Python table, source quotations and limitations as a printable HTML file.
+
+### Evidence-first answers
+
+New research requests no longer accept free-form explanatory prose as the final answer. After retrieval, the model calls a structured selection tool with a small plan: allowed financial finding IDs, returned evidence source IDs, whole-passage indexes, and its assessment of whether the retrieved evidence supports, partially addresses, or cannot establish the requested conclusion. That assessment is a model judgment, not a software guarantee.
+
+Python does not use invented finding IDs, unreturned source IDs, invalid passage indexes or model-written quotations. It calculates comparisons from F1, preserves exact end dates and units, copies whole retrieved passages directly, and appends the source's existing limitations. If the selection format cannot be used but sources were retrieved, a clearly labeled fallback assembles question-relevant available facts and passages without displaying the unvalidated prose. Missing sources or transport failures still produce no substantive answer. No automatic paid retry is made. Imported reports remain search-only.
+
+This removes the model's opportunity to reverse a numerical comparison, turn a component growth rate into a different expense growth claim, or rewrite a quoted cash-flow offset as a quantified explanation of the growth-rate gap. It does **not** prove that the chosen quote is relevant or complete, validate the company's assertions independently, or establish an answer to an unsupported question. The AI can still choose an irrelevant passage, omit an important finding, or abstain unnecessarily. Those behaviors require live evaluation and human review.
+
+The tradeoff is deliberate: answers contain calculated findings, exact disclosures and explicit limits instead of unrestricted model-written paraphrases. No extra reviewer-model request is added. The model can submit the final selection through tool calling. Initial live attempts were rejected for selection-format issues; their failed outputs and safe diagnosis are retained under `evaluation/evidence-first-initial-failures/`. A recoverable, labeled evidence fallback was subsequently added to avoid blocking useful retrieved material for formatting issues. The evaluation runner now stops after its first failure by default to avoid repeated paid failures. Older saved answers remain unchanged and are labeled as legacy free-form answers; the internal legacy path remains for reproducibility tests. New history and briefs preserve the evidence-first format and selection provenance.
 
 ### Refresh and verification status
 
@@ -108,8 +118,8 @@ The revised walkthrough separates midpoint goals and completed progress from rem
 - Streamlit interface with financial charts, free-form questions and five research presets, including a supported management explanation and a question the retrieved passage cannot quantify.
 - Exact filing, period, company and unit selection from saved SEC company facts.
 - Python-calculated revenue, operating cash flow, operating income, net income, operating margin, EPS and diluted-share changes.
-- A bounded AI tool loop: the model selects read-only financial and evidence tools, then produces a cited explanation.
-- A separate facts table, AI interpretation, and expandable source evidence.
+- A bounded AI tool loop: the model selects read-only financial/evidence tools and a structured evidence plan; Python renders new answers.
+- A separate facts table, evidence-first answer, and expandable source evidence; earlier free-form answers retain their original wording.
 - Validation of curated evidence passages against source hashes and character locations.
 - Persistent SQLite history, duplicate prevention and reopening answers without a new model call.
 - Manual filing-metadata checks with an explicitly labeled JSON-import fallback when SEC blocks automated access.
@@ -159,7 +169,7 @@ Streamlit question → agent loop → Claude via MIT Parley
                           ↕ model-selected read-only tools
                   Python calculations / curated excerpts / full-filing search
                           ↓
-         Python facts + AI explanation + source inspection
+         Validated selection → Python facts + exact quotes + source limits
 ```
 
 | File | Role |
@@ -179,7 +189,8 @@ Streamlit question → agent loop → Claude via MIT Parley
 | `market_ui.py` / `market_context.py` | Stock Sense charts and market-to-research handoff |
 | `financial_history.py` | Select comparable annual observations with per-point provenance |
 | `research_brief.py` | Export answers, calculations and source evidence |
-| `answer_checks.py` | Flag narrow known error patterns in displayed/exported answers |
+| `answer_checks.py` | Flag narrow known error patterns, including legacy free-form answers |
+| `evidence_answer.py` | Validate the AI selection plan and render bounded facts/exact quotations |
 | `data/` | Public historical input snapshots |
 | `evidence/` | Curated passage with provenance and validation metadata |
 
@@ -228,7 +239,15 @@ All twelve tasks returned an answer. Under a conservative full-answer review, nu
 
 The supported management explanation (Q09) and deliberately unanswerable causal-amount question (Q10) both passed. Failures included a reversed numerical comparison, attaching a 120% compute-infrastructure rate to total R&D, invented fiscal labels, and unsupported attribution of observed growth-rate gaps. This run must not be presented as the earlier 90% evidence score or as proof of production reliability.
 
-After this run, narrow regression checks were added to the app and exported briefs to flag three observed patterns: reversed percentage comparisons, the specific R&D rate error, and the incorrect baseline fiscal labels. They preserve the original answer and warn that review is needed. No warning does **not** mean an answer is verified; causal overstatement and other unrecognized errors still require review. The original live quality scores are unchanged.
+After this run, narrow regression checks were added to the app and exported briefs to flag three observed patterns: reversed percentage comparisons, the specific R&D rate error, and the incorrect baseline fiscal labels. They preserve the original answer and warn that review is needed. No warning does **not** mean an answer is verified; causal overstatement and other unrecognized errors still require review. The original live quality scores are unchanged. The subsequent evidence-first format was evaluated separately, as described below; none of the earlier percentages certify the new format.
+
+### Evidence-first recovery evaluation
+
+The subsequent Q01 smoke test and eleven-task batch used identical implementation hashes. All twelve returned answers through the labeled retrieved-evidence fallback. The structured selection path was **not** demonstrated successfully by the live model. Python assembled relevant available facts and whole retrieved passages instead of showing unvalidated model prose.
+
+Under the same conservative development rubric, numerical correctness was 10/10 applicable (previously 8/10), period/source selection 11/11 (previously 9/11), evidence support 11/12 (previously 6/12), and interpretation 11/12 (previously 6/12). A Q10 method-label mistake remains scored as a failure: the fallback incorrectly described its software-generated assessment as AI-generated. The wording was corrected after capture; no live rerun or upgraded score is claimed for that label correction.
+
+See [the recovery review](evaluation/evidence-first-recovery/review.json) for raw answers, per-task reasons, code hashes and remaining limits. This is a change to the product's answer assembly and presentation, **not** evidence that free-form model reasoning improved. These are repeated development questions, reviewed with Codex assistance, not independent certification or held-out accuracy. Simple fallback question matching may miss intent; relevance and completeness still need human review. Q05/Q06 retrieved figures without topic evidence, so their answers explicitly limit interpretation rather than inventing management explanations.
 
 ### Repeat the twelve live reference tasks
 
@@ -238,13 +257,13 @@ Run this yourself with your private local configuration. It can use up to 48 mod
 python evaluate.py --ids Q01 Q02 Q03 Q04 Q05 Q06 Q07 Q08 Q09 Q10 Q11 Q12 --live
 ```
 
-Omit `--live` to preview questions without loading credentials. Outputs go to `evaluation-runs/<UTC-run>/`; failures and implementation hashes are retained. Scores start unreviewed. Review each answer against [evaluation.md](evaluation.md), including the actual returned evidence, before publishing any new score. Do not substitute mocked interface tests for live answer-quality evaluation.
+Omit `--live` to preview questions without loading credentials. Outputs go to `evaluation-runs/<UTC-run>/`; failures, safe failure categories and implementation hashes are retained. By default the runner stops after the first failed question; `--keep-going` explicitly allows continuing. Scores start unreviewed. Review each answer against [evaluation.md](evaluation.md), including the actual returned evidence, before publishing any new score. Do not substitute mocked interface tests for live answer-quality evaluation.
 
 ## Limitations and next steps
 
 - AI filing research supports NVIDIA only. The validated calculation dashboard covers one historical filing and two six-month periods; the annual history is separate. Imported filings provide text research and comparison, not recalculated financial charts.
 - Curated cash-flow, profitability and EPS excerpts. Gross-margin drivers do not fully decompose operating-margin changes, and reported repurchases do not reconcile the full weighted-average diluted share change.
-- Source-ID checks confirm a source was returned, not that it supports every sentence. AI can still invent explanations or misstate relationships.
+- Whole-passage selection prevents invented paraphrases in new answers. Source/selection checks do not establish semantic relevance, completeness or the truth of a company disclosure. Legacy free-form answers may still contain invented explanations.
 - Stock prices are historical archives, not live quotes. There is no valuation model, automatic financial-chart update or scheduled SEC ingestion. Saved answers and notes remain tied to their original report.
 - No buy/sell recommendations. Signal supports investigation; its usefulness and repeat use remain to be tested.
 

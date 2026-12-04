@@ -8,6 +8,7 @@ from pathlib import Path
 
 from agent import run_research
 from parley_client import ParleyClient, ParleyError
+from evidence_answer import VALIDATION_CODES
 
 QUESTIONS = {
     "Q01": "How did six-month revenue change year over year?",
@@ -29,17 +30,20 @@ def capture(question_id, client):
     record = {"id": question_id, "question": QUESTIONS[question_id],
               "implementation_sha256": {
                   name: hashlib.sha256(Path(__file__).with_name(name).read_bytes()).hexdigest()
-                  for name in ("agent.py", "research_tools.py", "filing_search.py", "compare_nvidia.py")},
+                  for name in ("agent.py", "research_tools.py", "filing_search.py", "compare_nvidia.py", "evidence_answer.py")},
               "review_status": "unreviewed", "scores": {
                   "numeric_correctness": None, "period_source_selection": None,
                   "evidence_support": None, "interpretation": None}}
     try:
         record["result"] = run_research(record["question"], client)
         record["status"] = "answer_returned"
-    except (ParleyError, ValueError, OSError):
+    except (ParleyError, ValueError, OSError) as error:
         # Do not save arbitrary provider errors, headers or credential-bearing objects.
         record["status"] = "research_failed"
         record["error"] = "No accepted answer. Review access, response format or research limits. No automatic retry."
+        category = getattr(error, "category", "research_failed")
+        allowed = {"research_failed", "connection_failed", "selection_not_json", "selection_validation_failed", "selection_multiple", "selection_no_sources", *VALIDATION_CODES.values()}
+        record["failure_category"] = category if category in allowed or (isinstance(category,str) and category.startswith("http_") and category[5:].isdigit()) else "research_failed"
     return record
 
 
@@ -47,6 +51,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--ids", nargs="+", choices=list(QUESTIONS), default=["Q09", "Q10"])
     parser.add_argument("--live", action="store_true", help="Allow paid Parley requests using your local key")
+    parser.add_argument("--keep-going", action="store_true", help="Continue after a failed question; default stops to avoid repeated paid failures")
     args = parser.parse_args()
     ids = list(dict.fromkeys(args.ids))
     if not args.live:
@@ -67,7 +72,12 @@ def main():
         (folder / (question_id + ".json")).write_text(json.dumps(record, indent=2) + "\n")
         print("\n" + question_id + ": " + record["question"])
         print(record.get("result", {}).get("answer", record.get("error", "")))
+        if record.get("failure_category"):
+            print("Safe failure category:", record["failure_category"])
         print("Saved for independent review:", folder / (question_id + ".json"), flush=True)
+        if record["status"] == "research_failed" and not args.keep_going:
+            print("Stopped after the first failure to avoid repeating potentially paid errors. No raw provider response or credentials saved.")
+            return 1
     print("Answers and failures retained; scores remain unreviewed. No automatic correctness claim.")
     return 0
 

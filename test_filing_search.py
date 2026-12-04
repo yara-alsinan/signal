@@ -6,8 +6,7 @@ from unittest.mock import patch
 from filing_search import search_filing, validate_passage
 from research_tools import execute_tool, get_financial_comparison
 from research_brief import brief_html
-from test_agent import FakeClient, completion
-from agent import run_research
+from test_agent import FakeClient, completion, run_research
 
 class FilingSearchTests(unittest.TestCase):
     def test_retrieves_unlisted_topic_with_exact_provenance(self):

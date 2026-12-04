@@ -1,0 +1,7 @@
+{
+  "local_date": "2026-12-03",
+  "run_id": "20261204T022240396009Z",
+  "status": "all_12_failed_no_answer_accepted",
+  "diagnosis": "The original capture suppressed provider/validation error details, so the failure stage cannot be established from these artifacts. Do not count these as successful answers. A safe stage diagnostic and stop-on-first-failure behavior were added afterward. No automatic retry was made.",
+  "follow_up": "A single-question user-run diagnostic is pending. No accuracy improvement is claimed from this failed batch."
+}

@@ -48,9 +48,13 @@ class ProductLoopTests(unittest.TestCase):
         """Exercise the whole persistence loop; mocked prose is not an accuracy score."""
         from history import list_research, load_research
         from research_notebook import list_notes
+        from evidence_answer import render_selection
+        import json
         source=search_filing('customer concentration')['matches'][0]
-        answer='Test fixture: inspect customer concentration [%s].'%source['source_id']
-        result={'answer':answer,'sources':{source['source_id']:source},
+        sources={source['source_id']:source}
+        rendered=render_selection(json.dumps({'finding_ids':[],'evidence':[{'source_id':source['source_id'],'passage_index':0}], 'conclusion':'partial'}),sources)
+        answer=rendered['answer']
+        result={**rendered,'sources':sources,
                 'trace':[{'tool':'search_filing','ok':True}],
                 'model_requests':2,'total_tokens':100}
         with patch('parley_client.ParleyClient.__init__',return_value=None), \

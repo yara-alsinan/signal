@@ -3,9 +3,14 @@
 import unittest
 from unittest.mock import patch
 
-from agent import run_research
+from agent import run_research as _run_research
 from parley_client import ParleyError
 from research_tools import execute_tool, get_financial_comparison, get_cash_flow_evidence, get_topic_evidence
+
+
+def run_research(*args, **kwargs):
+    """Retain regression coverage of the earlier free-form transport/citation path."""
+    return _run_research(*args, evidence_first=False, **kwargs)
 
 
 def completion(content=None, names=(), finish="stop"):
