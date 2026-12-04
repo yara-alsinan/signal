@@ -76,26 +76,15 @@ Hosted on GitHub Pages; no installation or API key is needed. The website includ
 
 The static site is in `docs/`; GitHub Pages publishes `main` → `/docs`. Its `data.json` contains only public financial inputs and saved research outputs, without credentials, request headers or private configuration. Public visitors do not share a writable SQLite history; browser notes are local to each visitor and are not synchronized. Updating the Python app does not automatically regenerate these recorded demo assets.
 
-## Final video (3:45)
+## Final video (4:04)
 
-[Watch the final video on YouTube](https://youtu.be/uNXKYzOxLrs) · [Video file](video/Signal-Final.mp4) · [Transcript](video/Signal-Final-Transcript.txt) · [English subtitles](video/Signal-Final.srt)
+[Watch the final video on YouTube](https://youtu.be/RV5y7SfSMo8) · [Video file](video/Signal-Final.mp4) · [Transcript](video/Signal-Final-Transcript.txt) · [English subtitles](video/Signal-Final.srt) · [Production credits](video/Signal-Final-Credits.txt)
 
-The final walkthrough uses disclosed synthetic narration, implementation excerpts and actual screenshots of saved live results. It demonstrates a supported explanation, an honest unknown and persistent history. It reports development evaluation with its scope and limitations, including remaining interpretation errors and blocked automated SEC access. It is a narrated screenshot walkthrough, not a new live screen recording. The demonstrated implementation is commit `4d2c474`; the public GitHub Pages demo was added afterward as a separate presentation of recorded results.
+The updated presentation follows a fictional researcher from a market headline through Stock Sense charts, reproducible NVIDIA financial comparisons, exact filing evidence, an honest unknown, a linked research notebook and the manual filing workspace. It combines actual local app screen recordings and saved user-run live answers with animated illustrations, motion graphics and Sarah narration generated with ElevenLabs. No new paid research requests were made while recording. The opening news image is illustrative.
 
-| Time | Topic |
-| --- | --- |
-| 0:00 | Signal |
-| 0:10 | Help people investigate financial changes |
-| 0:41 | Architecture and public data |
-| 1:02 | Code controls calculations and evidence |
-| 1:25 | Demo: working interface |
-| 1:41 | Demo: supported explanation |
-| 1:59 | Demo: honest unknown |
-| 2:21 | Demo: persistent history |
-| 2:36 | Progress since midpoint |
-| 2:57 | Development evaluation showed improvement |
-| 3:20 | Demo: manual metadata workflow |
-| 3:36 | A focused, inspectable research pilot |
+The code demonstrated is the evidence-first pilot at commit `db158f8`. Financial inputs remain the historical August 26, 2026 filing; the separate market archive ends September 18, 2026. The video shows 62 automated tests and a repeated twelve-question development review: arithmetic improved from 8/10 to 10/10, and evidence support from 6/12 to 11/12. These are Codex-assisted development reviews, not independent held-out accuracy estimates. All twelve final answers used the labeled evidence fallback. Failures remain available in `evaluation/`; a remaining method-label issue was corrected after evaluation without claiming a higher score. Automated SEC access remained blocked, and newer-filing ingestion was tested with labeled synthetic fixtures.
+
+The final seven-second introduction overlay defines Signal clearly while preserving the original narration and 4:04 runtime. The earlier screenshot-based final video remains in Git history; the midpoint video below remains available as an archive.
 
 ## Midpoint video (archive)
 

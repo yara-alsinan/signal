@@ -1,39 +1,31 @@
-SIGNAL — FINAL PROJECT WALKTHROUGH
-Yara Alsinan · MIT 1.125 · December 3, 2026
-Synthetic narration: macOS Samantha. Visuals: slides, actual app screenshots, shortened code excerpts. This is not a live screen recording.
+NVIDIA is back in the headlines. God knows for what this time. Our researcher, Sarah, sees the news on her phone and considers investing. Her investment thesis so far? “I’ve heard of them.” Probably time to read past the headline.
 
-00:00:00–00:00:09 | Final project: Signal
-This is Signal, a focused company research pilot combining reproducible financial calculations with inspectable evidence.
+Meet Signal, the agentic research arm of Stock Sense. It connects market curiosity to a research record people can inspect, question, and revisit before making investment decisions.
 
-00:00:09–00:00:41 | Problem and value: Help people investigate financial changes
-Company research involves repeatedly locating figures, matching periods, calculating changes, and checking explanations. Signal brings those steps into one local workflow for individual investors and students. It builds on Stock Sense by investigating the company behind the stock. The working pilot brings financial comparisons and sources together to help people become better informed about companies and support their decision making.
+She starts with Stock Sense: historical prices across thirty-three companies, peer comparisons, sector views, and past market dips. These charts help her find questions worth investigating. They don’t predict what happens next.
 
-00:00:41–00:01:01 | Technology: Architecture and public data
-Streamlit provides the interface. A bounded Python agent calls Claude Haiku four point five through MIT Parley. The model chooses among financial comparison, cash flow evidence, and topic evidence tools. Python performs the calculations. SQLite saves answers and their source payloads. The pilot uses saved SEC company facts and NVIDIA's August twenty sixth, twenty twenty six filing, comparing two six month periods. It does not train a new model.
+Then she moves from the stock to the business. This pilot uses NVIDIA’s August twenty-twenty-six filing. Financial cards, comparison charts, and eight fiscal years of annual history provide context, with dates and units visible.
 
-00:01:01–00:01:25 | Implementation: Code controls calculations and evidence
-The financial code requires the filing accession, dates, form, and units to match before calculating changes. Evidence tools check curated passages against a source hash and text location. The agent permits at most four model requests and six tool calls per question. Source ID checks ensure references were retrieved, but do not prove every explanatory claim. SQLite retains original research and prevents duplicates when an identical answer and sources are saved again.
+One comparison catches her attention. Six-month revenue grew ninety-five-point-eight percent, while operating cash flow grew seventy-four percent. Both increased, but cash generation grew more slowly. Why?
 
-00:01:25–00:01:41 | Demonstration: Demo: working interface
-Here is the actual working interface. Summary cards show Python calculated revenue, cash flow, and operating margin. Five questions cover financial comparisons, management's explanation, and an amount the evidence cannot quantify.
+She asks what management said. Signal retrieves the passage: higher revenue increased cash flow, partly offset by receivables associated with longer customer payment terms. She can inspect the exact words and open the SEC source.
 
-00:01:41–00:01:58 | Demonstration: Demo: supported explanation
-For the supported question, Signal attributes the cash flow increase to management's explanation: higher revenue, partially offset by increased receivables associated with longer payment terms. The expandable source exposes the actual passage and SEC link. The answer distinguishes that statement from a quantified explanation of the difference between revenue growth and cash flow growth.
+But exactly how much of the growth-rate gap did those terms cause? The retrieved passage doesn’t quantify that. Signal preserves the distinction between an explanation and a measured causal contribution.
 
-00:01:58–00:02:20 | Demonstration: Demo: honest unknown
-Now ask exactly how much of that growth rate gap longer payment terms caused. Signal says the retrieved material does not establish this. The same passage does not provide a dollar amount or percentage point contribution. That is an appropriate abstention, rather than a missing calculation: computing the overall gap would not establish its cause.
+She can ask her own questions, search the full saved filing, or inspect profitability and earnings evidence. Keyword search and charts don’t require an AI call.
 
-00:02:20–00:02:35 | Demonstration: Demo: persistent history
-Completed research saves locally with its original answer and sources. Reopening from SQLite uses no model request, and works after an app restart. Filing dates remain visible. Saved answers stay labeled unreviewed, because storing an answer does not certify that its claims are correct.
+Now the investigation has somewhere to go. The notebook holds her hypothesis, supporting and contrary evidence, unknowns, and next check. Saved answers retain their sources, reopen without another model request, and export as research briefs.
 
-00:02:35–00:02:56 | Evidence and testing: Progress since midpoint
-Following midpoint feedback, all twelve reference tasks were completed and failures were retained. The model once said twenty three million fewer shares instead of two hundred thirty three million. Python now supplies exact changes. Topic evidence and saved history were added. Later live review still found attribution errors.
+The filing workspace supports manual imports when SEC access is blocked, plus side-by-side topic comparisons. Earlier research keeps its original filing; newer text doesn’t silently update financial charts.
 
-00:02:56–00:03:20 | Results and limits: Development evaluation showed improvement
-On the same ten development questions, numerical correctness improved from seven of eight applicable tasks to eight of eight. Period and source selection improved from seven of nine to nine of nine. Evidence support improved from one of ten to nine of ten. These are single run development tests, rather than a measure of general reliability. They precede the later topic evidence expansion. Twenty three automated checks also pass.
+Underneath, Streamlit provides the interface. A Python agent connects Claude Haiku through MIT Parley to bounded research tools. Python matches reporting periods and units, calculates changes, and validates source locations. SQLite preserves research history and notebook revisions. No custom model was trained.
 
-00:03:20–00:03:35 | Refresh limitation: Demo: manual metadata workflow
-Automated SEC access returned four oh three, so live refresh remains unverified. The app offers a labeled metadata file import fallback. It validates company and filing structure, preserves earlier research, and flags other filings. Neither path automatically analyzes a new filing. The research snapshot stays pinned.
+Testing shaped that architecture. A twenty-three-million share error became a Python-calculated two-hundred-thirty-three-million difference. Unsupported explanations led to evidence-first answers. When the model’s selection format can’t be used, a labeled fallback presents retrieved facts and passages instead of blocking the investigation.
 
-00:03:35–00:03:45 | Conclusion: A focused, inspectable research pilot
-Signal demonstrates a working research pilot with saved history and visible evidence. Future work includes improving interpretation accuracy and extending reliable analysis to new filings.
+Sixty-two automated checks passed, including synthetic report-import tests. Separately, across twelve development questions, numerical correctness rose from eighty to one hundred percent on applicable tasks; evidence support rose from fifty to about ninety-two percent. Those improvements reflect controlled answer assembly. Original failures remain available for review.
+
+The pilot still needs broader testing. Filing research focuses on NVIDIA, market data is historical, and updates are manual. Automated quarterly updates, better evidence selection, and broader coverage are future work.
+
+Our researcher finishes with something stronger than a headline: a question, reproducible numbers, source evidence, and a plan for what to investigate next.
+
+Signal. Follow the changes. Inspect the evidence.
