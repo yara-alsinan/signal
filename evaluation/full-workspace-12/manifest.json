@@ -1,0 +1,26 @@
+{
+  "run_id": "20261204T020501146253Z",
+  "local_review_date": "2026-12-03",
+  "implementation_sha256": {
+    "agent.py": "09b7ae7bb51d47f09aadd2a4e5af32b74eb124debb2fdefd982376764706facc",
+    "research_tools.py": "4204c080cb8bb3e3cf98f179b0ea31a793141256cdf3a6abd06cf4770560fc57",
+    "filing_search.py": "896683bdd0ded1d04c06f72f8cbee6954aa72f4e7bc1f20372927e1e872a3486",
+    "compare_nvidia.py": "1d442cbeabe41e83d0f6508432d31c0504cc5f6da63e242197dd58a5cd1c652b"
+  },
+  "source_output_sha256": {
+    "Q01.json": "8e1ed89ab648a6f125c966c3de990ba437d00738594158ae4c2813e20a64cb18",
+    "Q02.json": "6a5b610e406e08f57d94728b3b130720a2af5622a625f3c1da9e077d5467aa17",
+    "Q03.json": "d50d51e846502ad83cae73ceb98463eeba45b9d9a8eaa812ebf5d312133dfcc6",
+    "Q04.json": "cb08d738ce07e868904218023d609ec2dba12e91cc71755e26af0ed08201352d",
+    "Q05.json": "91c6ffd85d26a005224b5a98ff12d7c2bfd9f639b55694fcc4acb1028da173e3",
+    "Q06.json": "4ca7eff908b6368bc864a753443cbd778b9327e34d28498d05d28a43b599a23b",
+    "Q07.json": "b2e3cdcb9cea9e723e0e7c4aacfeab42e1ec17cabdc0d06a1c75bf05c8c32ca8",
+    "Q08.json": "0a8d62cc85ea2ae686608dfb61a5abea2b08b933c50c2b6793de0a7438414530",
+    "Q09.json": "f4d9e503e1070b54d0824857a9f114023afb2f91848dd36d302819f86deaac79",
+    "Q10.json": "7205bef10ea5e3437a4674ae9509f6a2ae20bf1964413eb08d41c12634b88c69",
+    "Q11.json": "6d6d8f5e41b27f742f3c21d2e57f3fa0893263da1dd6ee065f4a75624e22a426",
+    "Q12.json": "a605a1266f72a50663eb2418f1e5721a5f9cdccf8612ddb79e03b7b7b8c4a6cd"
+  },
+  "local_path_difference": "Local compare_nvidia.py points to ../signal-data-check/nvidia-companyfacts.json; repository copy points to data/nvidia-companyfacts.json. The only source-code difference is this input path.",
+  "input_hashes_match": true
+}

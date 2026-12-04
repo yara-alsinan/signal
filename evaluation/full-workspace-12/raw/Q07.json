@@ -1,0 +1,172 @@
+{
+  "id": "Q07",
+  "question": "Did EPS grow faster than net income?",
+  "implementation_sha256": {
+    "agent.py": "09b7ae7bb51d47f09aadd2a4e5af32b74eb124debb2fdefd982376764706facc",
+    "research_tools.py": "4204c080cb8bb3e3cf98f179b0ea31a793141256cdf3a6abd06cf4770560fc57",
+    "filing_search.py": "896683bdd0ded1d04c06f72f8cbee6954aa72f4e7bc1f20372927e1e872a3486",
+    "compare_nvidia.py": "1d442cbeabe41e83d0f6508432d31c0504cc5f6da63e242197dd58a5cd1c652b"
+  },
+  "review_status": "unreviewed",
+  "scores": {
+    "numeric_correctness": null,
+    "period_source_selection": null,
+    "evidence_support": null,
+    "interpretation": null
+  },
+  "result": {
+    "answer": "**Yes, EPS grew faster than net income.**\n\n**Calculated findings** [F1]:\n- **Net income:** $45.197B \u2192 $118.010B, **+161.1%**\n- **Diluted EPS:** $1.84 \u2192 $4.85, **+163.6%**\n\n**Supported evidence** [E3]:\nThe EPS computation shows net income as the numerator and diluted weighted-average shares as the denominator. Net income increased from $45,197 million to $118,010 million [E3], while diluted weighted-average shares declined from 24,571 million to 24,338 million, a decrease of 233 million shares [F1]. The company repurchased 203 million shares in the first half of fiscal 2027 [E3].\n\n**Conditional relationship:**\nFewer weighted-average diluted shares are consistent with higher EPS, holding earnings constant. This does not precisely reconcile the reported growth gap.\n\nThe 2.5 percentage-point difference between net income growth (161.1%) and EPS growth (163.6%) reflects the lower share count. However, reported EPS is rounded, so no exact reconciliation of this gap is established by the retrieved figures.",
+    "sources": {
+      "F1": {
+        "source_id": "F1",
+        "source_url": "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000075/nvda-20260726.htm",
+        "accession": "0001045810-26-000075",
+        "scope": "Fixed historical filing dated 2026-08-26; not a live refresh.",
+        "periods": {
+          "prior": [
+            "2025-01-27",
+            "2025-07-27"
+          ],
+          "current": [
+            "2026-01-26",
+            "2026-07-26"
+          ]
+        },
+        "metrics": {
+          "Revenue": {
+            "prior": 90805000000,
+            "current": 177837000000,
+            "unit": "USD",
+            "absolute_change": 87032000000,
+            "growth_percent": 95.84494245911569
+          },
+          "Operating cash flow": {
+            "prior": 42779000000,
+            "current": 74421000000,
+            "unit": "USD",
+            "absolute_change": 31642000000,
+            "growth_percent": 73.9661983683583
+          },
+          "Operating income": {
+            "prior": 50078000000,
+            "current": 117270000000,
+            "unit": "USD",
+            "absolute_change": 67192000000,
+            "growth_percent": 134.17468748751946
+          },
+          "Net income": {
+            "prior": 45197000000,
+            "current": 118010000000,
+            "unit": "USD",
+            "absolute_change": 72813000000,
+            "growth_percent": 161.10140053543375
+          },
+          "Diluted EPS": {
+            "prior": 1.84,
+            "current": 4.85,
+            "unit": "USD/shares",
+            "growth_percent": 163.58695652173913,
+            "absolute_change": 3.01
+          },
+          "Diluted weighted-average shares": {
+            "prior": 24571000000,
+            "current": 24338000000,
+            "unit": "shares",
+            "growth_percent": -0.9482723535875626,
+            "absolute_change": -233000000,
+            "change_in_millions_of_shares": -233.0
+          }
+        },
+        "period_labels": {
+          "prior": "Six months ended 2025-07-27",
+          "current": "Six months ended 2026-07-26"
+        },
+        "period_days": 182,
+        "quarterly_revenue_context": {
+          "start": "2026-04-27",
+          "end": "2026-07-26",
+          "duration": "three months",
+          "value": 96221000000,
+          "unit": "USD",
+          "warning": "96.221B is present in this filing as THREE-MONTH revenue. Do not pair it with six-month cash flow. This is a period-check example, not general quarterly coverage."
+        },
+        "filing_table_units": {
+          "verified_heading": "Condensed Consolidated Statements of Income (In millions, except per share data)",
+          "displayed_six_month_revenue": 177837,
+          "multiplier_to_USD": 1000000,
+          "normalized_revenue_USD": 177837000000,
+          "limit": "This particular table uses millions except per-share data. Check each table's heading; do not generalize to every SEC filing. Dollar units in the API do not establish unrounded precision."
+        },
+        "revenue_minus_cash_flow_growth_percentage_points": 21.87874409075738,
+        "operating_margin_percent": {
+          "prior": 55.14894554264633,
+          "current": 65.94240793535654
+        },
+        "operating_margin_change_percentage_points": 10.793462392710211,
+        "display_values": {
+          "revenue_growth": "95.8%",
+          "operating_cash_flow_growth": "74.0%",
+          "diluted_share_count_change": "-233 million shares"
+        },
+        "answer_boundaries": {
+          "cash_flow": "Figures establish changes, not what caused the revenue versus cash-flow growth-rate gap. General timing definitions are not a decomposition of this observed gap.",
+          "eps": "Lower weighted-average diluted shares are consistent with higher EPS holding earnings constant. Net income increased. Do not call it unchanged or smaller. Do not assign a percentage-point contribution to shares: this tool has not reconciled the EPS numerator and rounded reported EPS. No business explanation of the share decline is established here.",
+          "coverage": "This financial tool returns figures, not management explanations. Request get_topic_evidence for profitability or EPS context; no tool provides a complete causal decomposition."
+        },
+        "learning_note": "Revenue records sales recognized during a period. Operating cash flow records cash generated or used by business operations. Recognizing a sale and receiving cash can happen at different times, so the two measures can grow at different rates. Operating cash flow also reflects operating payments and other adjustments.",
+        "limitation": "Figures show changes, not their causes. EPS uses reported rounded values."
+      },
+      "E3": {
+        "source_id": "E3",
+        "section": "Note 3 / Net Income Per Share; MD&A / Capital Return to Shareholders",
+        "evidence_type": "filing_note_and_management_disclosure",
+        "passages": [
+          {
+            "quote": "Note 3 - Net Income Per Share The following are the basic and diluted net income per share computations for the periods presented: Three Months Ended Six Months Ended Jul 26, 2026 Jul 27, 2025 Jul 26, 2026 Jul 27, 2025 (In millions, except per share data) Numerator: Net income $ 59,688 $ 26,422 $ 118,010 $ 45,197 Denominator: Basic weighted average shares 24,190 24,366 24,238 24,404 Dilutive impact of outstanding equity awards 95 166 100 167 Diluted weighted average shares 24,285 24,532 24,338 24,571 Net income per share: Basic (1) $ 2.47 $ 1.08 $ 4.87 $ 1.85 Diluted (2) $ 2.46 $ 1.08 $ 4.85 $ 1.84 Anti-dilutive equity awards excluded from diluted net income per share 7 3 52 60 (1) Net income divided by basic weighted average shares. (2) Net income divided by diluted weighted average shares. Diluted net income per share was computed using the weighted average number of common and potentially dilutive shares outstanding during the period, using the treasury stock method.",
+            "locator": {
+              "start": 45029,
+              "end": 46013
+            },
+            "section": "Note 3 / Net Income Per Share"
+          },
+          {
+            "quote": "In the second quarter and first half of fiscal year 2027, we repurchased 94 million and 203 million shares of our common stock for $19.7 billion and $39.8 billion, respectively.",
+            "locator": {
+              "start": 122555,
+              "end": 122732
+            },
+            "section": "MD&A / Capital Return to Shareholders"
+          }
+        ],
+        "supports": [
+          "Note 3 identifies net income as the numerator and diluted weighted-average shares as the denominator for the displayed EPS.",
+          "The company reports repurchasing 203 million shares in the first half of fiscal 2027."
+        ],
+        "limitation": "203 million repurchased shares are not the same measure as the 233 million year-over-year decrease in weighted-average diluted shares. No complete reconciliation of that decrease or the reported EPS-growth gap is established by these excerpts. Reported EPS is rounded.",
+        "source_sha256": "c62f468da4e16606e3b364351484ea3e4d7e8f7c12259061392548f2114330f1",
+        "source_url": "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000075/nvda-20260726.htm",
+        "filing_date": "2026-08-26",
+        "accession": "0001045810-26-000075",
+        "quote": "Note 3 / Net Income Per Share:\nNote 3 - Net Income Per Share The following are the basic and diluted net income per share computations for the periods presented: Three Months Ended Six Months Ended Jul 26, 2026 Jul 27, 2025 Jul 26, 2026 Jul 27, 2025 (In millions, except per share data) Numerator: Net income $ 59,688 $ 26,422 $ 118,010 $ 45,197 Denominator: Basic weighted average shares 24,190 24,366 24,238 24,404 Dilutive impact of outstanding equity awards 95 166 100 167 Diluted weighted average shares 24,285 24,532 24,338 24,571 Net income per share: Basic (1) $ 2.47 $ 1.08 $ 4.87 $ 1.85 Diluted (2) $ 2.46 $ 1.08 $ 4.85 $ 1.84 Anti-dilutive equity awards excluded from diluted net income per share 7 3 52 60 (1) Net income divided by basic weighted average shares. (2) Net income divided by diluted weighted average shares. Diluted net income per share was computed using the weighted average number of common and potentially dilutive shares outstanding during the period, using the treasury stock method.\n\nMD&A / Capital Return to Shareholders:\nIn the second quarter and first half of fiscal year 2027, we repurchased 94 million and 203 million shares of our common stock for $19.7 billion and $39.8 billion, respectively.",
+        "retrieval_method": "Topic-selected curated excerpts, hash and location checked; not full-document search."
+      }
+    },
+    "trace": [
+      {
+        "tool": "get_financial_comparison",
+        "ok": true
+      },
+      {
+        "tool": "get_topic_evidence",
+        "ok": true
+      }
+    ],
+    "total_tokens": 7231,
+    "model_requests": 2,
+    "filing_context": {
+      "accession": "0001045810-26-000075",
+      "filed": "2026-08-26"
+    }
+  },
+  "status": "answer_returned"
+}

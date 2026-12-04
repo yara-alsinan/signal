@@ -46,15 +46,18 @@ Use N/A when a dimension does not apply. Growth tolerance: 0.1 percentage point;
 reported EPS tolerance: $0.005; dollar figures must match the source's precision.
 This set is development evidence, not an untouched held-out test set.
 
-## Separate system tests, still to implement
+## System checks and remaining validation
 
-- Reprocess the same filing: no duplicate research record.
-- Add a clearly labeled synthetic amendment: preserve the original, version the revised
-  figure and recalculate. Do not claim NVIDIA filed a real amendment without verification.
+- Implemented: identical saved question/answer/source combinations are deduplicated; revised answers remain separate. Notebook revisions and original report versions are preserved.
+- Implemented with synthetic fixtures: newer-report validation, report selection isolation, candidate excerpt comparison, and refusal to replace changed text under the same accession. This does not establish a successful live SEC download or recalculate the baseline financial figures.
+- Remaining: review a real newer filing end to end. Do not present a synthetic fixture as a real NVIDIA report.
 - Split-adjustment check before comparing EPS across a split; not yet validated generally.
 - Compare time to a checked answer with the same source material, including verification time.
 
 ## Later expansion
 
-Four-quarter revenue trends and acceleration require additional filings and period checks.
-They are deferred from this first fixed comparison, not assumed to work.
+Eight annual fiscal periods are now charted using exact period selection and per-observation provenance. Four-quarter trends, split-adjusted historical EPS, and automatic recomputation from newly imported reports still need additional period and unit validation.
+
+## Expanded workspace rerun · December 3, 2026
+
+See [review.json](evaluation/full-workspace-12/review.json) for all twelve raw live outputs, separate binary scores and reasons. The revised tools returned all twelve answers, but additional incorrect claims remain: numeric 8/10 applicable, period/source 9/11, evidence support 6/12 and interpretation 6/12. The Q09 supported explanation and Q10 appropriate abstention both passed. These are conservative Codex-assisted judgments, not an independently certified benchmark. Narrow UI/export warnings added after this capture do not rewrite the raw answers, change these scores, or guarantee semantic correctness.

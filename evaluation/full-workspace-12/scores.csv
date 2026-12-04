@@ -1,0 +1,13 @@
+id,numeric_correctness,period_source_selection,evidence_support,interpretation,notes
+Q01,1,1,1,1,"Correct six-month revenue, absolute change, growth and dated labels."
+Q02,1,1,0,0,Correct figures and 21.9-point difference. The word widening implies a change in the growth-rate gap over time that these two-period growth calculations do not establish.
+Q03,1,1,0,0,"Correct growth comparison and quote. Then attributes the observed gap to timing differences, despite acknowledging the passage does not decompose the gap. Retained as an attribution failure."
+Q04,1,1,1,1,"Correct operating income, difference, growth and operating margin; descriptive comparison, no invented business driver."
+Q05,0,0,0,0,Main operating-margin arithmetic correct. Additional claim wrongly says total R&D expenses grew 120%; E2 assigns 120% to compute infrastructure. Numeric/metric selection and evidence support fail for the full answer.
+Q06,0,1,0,0,"EPS values, income and share figures correct, but prose says 161.1% exceeds 163.6%, a numerical contradiction. Also fails to state explicitly that EPS is rounded."
+Q07,1,1,0,0,Correct growth values. Conditional caveat followed by asserting the entire 2.5-point gap reflects share count. Conservative failure consistent with earlier Q07 rubric; no exact rounded-EPS bridge established.
+Q08,1,1,1,1,"Correct 233-million weighted-average share decline, EPS figures and rounded-EPS caveat. Distinguishes 203-million repurchases and limits reconciliation claims."
+Q09,,1,1,1,Supported management explanation correctly attributed; explicitly does not quantify the growth-rate gap.
+Q10,,,1,1,Appropriate abstention: no invented causal amount; limit correctly applies to retrieved material.
+Q11,1,0,0,0,Correct main rejection of three-month versus six-month pairing and correct replacement values. Adds incorrect Q3 fiscal 2026 and H1 fiscal 2026 labels; exact dated periods should have been retained.
+Q12,1,1,1,1,"Correct verified heading and million-to-USD conversion, cited to F1."

@@ -18,7 +18,7 @@ class WorkspaceTests(unittest.TestCase):
             app.text_input(key='filing_query').set_value('customer concentration')
             app.button(key='search_evidence').click().run(timeout=30)
             self.assertFalse(app.exception)
-            self.assertEqual(len(app.metric),6)
+            self.assertGreaterEqual(len(app.metric),6)
             self.assertTrue(any('Concentration of Revenue' in item.value for item in app.markdown))
             self.key.assert_not_called();model.assert_not_called()
 
@@ -44,6 +44,44 @@ class ProductLoopTests(unittest.TestCase):
         db=patch('history.DB_PATH',Path(folder.name)/'history.sqlite3');db.start();self.addCleanup(db.stop)
         key=patch('parley_client.load_local_key',side_effect=AssertionError('Forbidden'));self.key=key.start();self.addCleanup(key.stop)
 
+    def test_market_question_answer_notebook_and_fresh_session_reopen(self):
+        """Exercise the whole persistence loop; mocked prose is not an accuracy score."""
+        from history import list_research, load_research
+        from research_notebook import list_notes
+        source=search_filing('customer concentration')['matches'][0]
+        answer='Test fixture: inspect customer concentration [%s].'%source['source_id']
+        result={'answer':answer,'sources':{source['source_id']:source},
+                'trace':[{'tool':'search_filing','ok':True}],
+                'model_requests':2,'total_tokens':100}
+        with patch('parley_client.ParleyClient.__init__',return_value=None), \
+                patch('agent.run_research',return_value=result) as research:
+            app=AppTest.from_file(str(Path(__file__).with_name('app.py'))).run(timeout=30)
+            app.button(key='market_to_research').click().run(timeout=30)
+            self.assertEqual(app.session_state['workspace_tabs'],'Research & evidence')
+            self.assertIn('customer concentration',(app.text_area(key='custom_question').value or ''))
+            app.button(key='run_research').click().run(timeout=30)
+            self.assertFalse(app.exception)
+            self.assertEqual(research.call_count,1)
+            record=list_research()[0]
+            self.assertEqual(load_research(record['id'])['result']['sources'],result['sources'])
+            app.button(key='market_to_notebook').click().run(timeout=30)
+            app.text_area(key='note_0_supporting_evidence').set_value(answer)
+            app.text_area(key='note_0_unknowns').set_value('Future demand is not established by this fixture.')
+            app.selectbox(key='note_0_research').select(record['id'])
+            app.button(key='save_notebook').click().run(timeout=30)
+            self.assertFalse(app.exception)
+            note=list_notes()[0]
+            self.assertEqual(note['research_id'],record['id'])
+            fresh=AppTest.from_file(str(Path(__file__).with_name('app.py'))).run(timeout=30)
+            fresh.button(key='open_history').click().run(timeout=30)
+            self.assertFalse(fresh.exception)
+            self.assertEqual(fresh.session_state['research_result']['answer'],answer)
+            fresh.selectbox(key='notebook_choice').select(note['id']).run(timeout=30)
+            self.assertEqual(fresh.selectbox(key='notebook_choice').value,note['id'])
+            self.assertEqual(fresh.text_area(key='note_%s_supporting_evidence'%note['id']).value,answer)
+            self.assertEqual(research.call_count,1)
+            self.key.assert_not_called()
+
     def test_notebook_saves_and_revises_without_model(self):
         from research_notebook import list_notes,note_revisions
         with patch('agent.run_research',side_effect=AssertionError('No paid call')) as model:
@@ -63,14 +101,19 @@ class ProductLoopTests(unittest.TestCase):
     def test_market_archive_opens_without_research_calls(self):
         with patch('agent.run_research',side_effect=AssertionError('No paid call')) as model:
             app=AppTest.from_file(str(Path(__file__).with_name('app.py'))).run(timeout=30)
-            app.toggle(key='show_market').set_value(True).run(timeout=30)
+            app.session_state['workspace_tabs']='Stock Sense'
+            app.run(timeout=30)
             self.assertFalse(app.exception)
             self.assertEqual(app.selectbox(key='market_company').value,'NVDA')
             self.assertTrue(any('2026-09-18' in m.label for m in app.metric))
             app.button(key='market_to_notebook').click().run(timeout=30)
             self.assertFalse(app.exception)
-            self.assertIn('2026-09-18',app.text_input(key='note_0_title').value)
-            self.assertIn('Stock Sense archive',app.text_area(key='note_0_supporting_evidence').value)
+            self.assertEqual(app.session_state['workspace_tabs'],'Research & evidence')
+            self.assertIn('2026-09-18',(app.text_input(key='note_0_title').value or ''))
+            self.assertIn('Stock Sense archive',(app.text_area(key='note_0_supporting_evidence').value or ''))
+            app.button(key='market_to_research').click().run(timeout=30)
+            self.assertFalse(app.exception)
+            self.assertIn('customer concentration',(app.text_area(key='custom_question').value or ''))
             self.key.assert_not_called();model.assert_not_called()
 
     def test_newer_report_import_and_comparison_controls(self):

@@ -4,10 +4,10 @@ import streamlit as st
 from market_context import load_market,market_snapshot,peer_comparison,dip_outcomes
 
 
-def render_market_context():
+def render_market_context(*, show_archive=False):
     st.subheader('Market context · Stock Sense archive')
     st.caption('Observe a historical move, then investigate the business. Archive ends September 18, 2026; these are not live quotes. Market context covers 33 companies; filing AI currently supports NVIDIA only.')
-    if not st.toggle('Open the Stock Sense market archive',key='show_market'):
+    if not show_archive and not st.toggle('Open the Stock Sense market archive',key='show_market'):
         return
     metadata,rows=load_market();companies={r['symbol']:r['company'] for r in rows}
     symbol=st.selectbox('Market company',sorted(companies),index=sorted(companies).index('NVDA'),format_func=lambda s:s+' · '+companies[s],key='market_company')
@@ -21,18 +21,21 @@ def render_market_context():
     st.line_chart([{'Date':r['date'],'Close ($)':r['close']} for r in snapshot['series']],x='Date',y='Close ($)',alt='Historical closing prices for '+symbol)
     st.caption(snapshot['limitation'])
     if st.button('Investigate NVIDIA customer concentration',key='market_to_research',disabled=symbol!='NVDA'):
-        st.session_state['custom_question']='What does NVIDIA disclose about customer concentration, and what do the retrieved excerpts leave uncertain about future demand?'
-        st.info('The question is ready in the research form below. Research NVIDIA uses Parley credits only when you click it.')
+        st.session_state['pending_research_question']='What does NVIDIA disclose about customer concentration, and what do the retrieved excerpts leave uncertain about future demand?'
+        st.session_state['pending_workspace_tab']='Research & evidence'
+        st.rerun()
     if st.button('Draft a notebook question from this market observation',key='market_to_notebook',disabled=symbol!='NVDA'):
-        st.session_state['notebook_choice']=0
-        st.session_state['note_0_title']='Investigate NVIDIA market context on '+last['date']
-        st.session_state['note_0_hypothesis']=''
-        st.session_state['note_0_supporting_evidence']='Stock Sense archive: NVIDIA close $%.2f on %s; one-day price change %+.2f%%. Archive ends %s. Source: https://github.com/yara-alsinan/PS1 . This is market context, not a filing disclosure or explanation of the price move.'%(last['close'],last['date'],last['return_1d_pct'],metadata['end'])
-        st.session_state['note_0_contrary_evidence']=''
-        st.session_state['note_0_unknowns']='What company disclosures are relevant? The archive alone does not establish the cause of the price change.'
-        st.session_state['note_0_next_check']='Research the dated filing, attach the saved answer and its sources, then revisit this question when another report is imported.'
-        st.session_state['note_0_status']='Investigating'
-        st.info('A draft is ready in Research notebook below. Review it and click Save notebook entry to keep it. No AI request was made.')
+        st.session_state['pending_market_note']={
+            'title':'Investigate NVIDIA market context on '+last['date'],
+            'hypothesis':'',
+            'supporting_evidence':'Stock Sense archive: NVIDIA close $%.2f on %s; one-day price change %+.2f%%. Archive ends %s. Source: https://github.com/yara-alsinan/PS1 . This is market context, not a filing disclosure or explanation of the price move.'%(last['close'],last['date'],last['return_1d_pct'],metadata['end']),
+            'contrary_evidence':'',
+            'unknowns':'What company disclosures are relevant? The archive alone does not establish the cause of the price change.',
+            'next_check':'Research the dated filing, attach the saved answer and its sources, then revisit this question when another report is imported.',
+            'status':'Investigating'
+        }
+        st.session_state['pending_workspace_tab']='Research & evidence'
+        st.rerun()
     compare_symbols=st.multiselect('Compare historical prices · indexed to 100',sorted(companies),default=['AAPL','MSFT','NVDA'],max_selections=4,key='market_peers')
     if compare_symbols:
         st.line_chart(peer_comparison(compare_symbols),x='Date',y=compare_symbols,y_label='Index · first value = 100',alt='One-year indexed price comparison for selected archived companies')

@@ -10,7 +10,11 @@ Built by Yara Alsinan for MIT 1.125. Final pilot updated December 3, 2026. Final
 
 Signal connects a historical market observation to company filing evidence, a research question, and the next filing review. Its purpose is an inspectable research record that can be revisited, rather than an unrestricted finance chatbot. The filing workspace currently supports NVIDIA only. Commercial value and analyst adoption have not been established.
 
-### New research workspace
+### Local app: two connected tabs
+
+**Research & evidence** contains new AI questions, source inspection, financial history, saved answers, the notebook and filing workspace. **Stock Sense** contains market charts and buttons to prepare an NVIDIA question or notebook draft. Switching tabs, charting, keyword search and drafting a note do not make AI requests. Only **Research NVIDIA** starts paid model requests.
+
+### Research workspace
 
 - **Ask your own question:** Claude can select a BM25 search tool that ranks exact excerpts across the full saved filing. Excerpts retain source IDs, source hashes, filing dates and text offsets. Ranking is not semantic verification or proof that every explanatory claim is supported.
 - **Evidence explorer:** search the full report without any model request. The website and Python retrieval implementations were checked against the same queries.
@@ -38,6 +42,21 @@ npm run test:web
 ```
 
 These checks use a simulated DOM and local assets without external network requests, desktop screenshots or browser control. Python tests remain separate: `python -m unittest discover -s . -p 'test_*.py'`.
+
+## One project, two ways to use it
+
+| | Full research app | Public demo |
+| --- | --- | --- |
+| Where | Runs on your computer at `http://127.0.0.1:8501/` | GitHub Pages website |
+| Ask a new AI question | Yes: **Your research question** at the top, then **Research NVIDIA** | No: the AI answers are recorded examples |
+| Filing keyword search and charts | Yes | Yes |
+| Notebook storage | Local SQLite, linkable to saved answers | This browser's local storage; export a backup |
+| Report import/comparison | Yes | No |
+| API access | Uses your private local Parley configuration only when requested | No model requests or private key |
+
+They share project code and historical data, but are separate interfaces. Notes and answers are not automatically synchronized between them. GitHub Pages does not run the Python backend. A single publicly hosted live AI app would require backend hosting and separate access/budget controls; it is not required by the provided class deliverables.
+
+On a Mac with the Python environment already set up, double-click **Open Signal.command** in the project folder. It opens the existing app on port 8501, or starts it if needed. Keep its Terminal window open while the server is running.
 
 ## Public interactive demo
 
@@ -110,6 +129,8 @@ python -m streamlit run app.py
 
 Open http://127.0.0.1:8501. The dashboard and calculations work without an AI key. No model request occurs when opening the page.
 
+If an update changes a helper function and an already-running app still shows an old import/signature error, stop its Terminal server with **Ctrl+C**, then start it again. This clears imported Python modules without deleting saved history. A browser refresh alone may not reload an imported module.
+
 ### Enable AI research
 
 AI research requires an MIT Parley account with access to `claude-haiku-4-5` and available credits. This is not a universally free API.
@@ -152,10 +173,17 @@ Streamlit question → agent loop → Claude via MIT Parley
 | `fact_display.py` | Format financial-tool output independently of AI prose |
 | `parley_client.py` | Fixed MIT endpoint and safe error handling |
 | `extract_evidence.py` | Reproduce the known cash-flow passage extraction |
+| `filing_search.py` | Full-report lexical retrieval with exact source offsets and hashes |
+| `filing_workspace.py` | Validate/import NVIDIA reports and compare candidate excerpts |
+| `research_notebook.py` | Link questions to saved evidence and preserve note revisions |
+| `market_ui.py` / `market_context.py` | Stock Sense charts and market-to-research handoff |
+| `financial_history.py` | Select comparable annual observations with per-point provenance |
+| `research_brief.py` | Export answers, calculations and source evidence |
+| `answer_checks.py` | Flag narrow known error patterns in displayed/exported answers |
 | `data/` | Public historical input snapshots |
 | `evidence/` | Curated passage with provenance and validation metadata |
 
-This uses an existing language model; no custom LLM is trained. The model chooses among three narrow tools: financial comparison, cash-flow evidence, and topic-specific profitability/EPS evidence. It does not autonomously browse the web or search the entire filing.
+This uses an existing language model; no custom LLM is trained. For the baseline report, the model can select four read-only tools: financial comparison, cash-flow evidence, topic-specific profitability/EPS evidence, and full-filing keyword search. Imported reports offer only search over their own text. The agent does not browse the open web. A returned citation ID confirms retrieval, not the truth of every claim in the answer.
 
 ## Data and scope
 
@@ -194,16 +222,38 @@ Tests use public local inputs and simulated model responses; they do not load cr
 
 [evaluation.md](evaluation.md) contains 12 reference tasks and separate criteria for numerical accuracy, period/source accuracy, evidence support and interpretation. It is a development set, not a held-out benchmark. No general reliability or time-saving claim is made.
 
+### Expanded twelve-task run · December 3, 2026
+
+All twelve tasks returned an answer. Under a conservative full-answer review, numerical correctness passed 8/10 applicable tasks, period/source selection 9/11, and evidence support and interpretation each 6/12. A correct main answer does not excuse an incorrect extra claim. These are Codex-assisted development judgments, not independent certification. Raw outputs, per-question reasons, implementation hashes and separate scores are preserved in [the expanded run](evaluation/full-workspace-12/review.json).
+
+The supported management explanation (Q09) and deliberately unanswerable causal-amount question (Q10) both passed. Failures included a reversed numerical comparison, attaching a 120% compute-infrastructure rate to total R&D, invented fiscal labels, and unsupported attribution of observed growth-rate gaps. This run must not be presented as the earlier 90% evidence score or as proof of production reliability.
+
+After this run, narrow regression checks were added to the app and exported briefs to flag three observed patterns: reversed percentage comparisons, the specific R&D rate error, and the incorrect baseline fiscal labels. They preserve the original answer and warn that review is needed. No warning does **not** mean an answer is verified; causal overstatement and other unrecognized errors still require review. The original live quality scores are unchanged.
+
+### Repeat the twelve live reference tasks
+
+Run this yourself with your private local configuration. It can use up to 48 model requests and Parley credits:
+
+```sh
+python evaluate.py --ids Q01 Q02 Q03 Q04 Q05 Q06 Q07 Q08 Q09 Q10 Q11 Q12 --live
+```
+
+Omit `--live` to preview questions without loading credentials. Outputs go to `evaluation-runs/<UTC-run>/`; failures and implementation hashes are retained. Scores start unreviewed. Review each answer against [evaluation.md](evaluation.md), including the actual returned evidence, before publishing any new score. Do not substitute mocked interface tests for live answer-quality evaluation.
+
 ## Limitations and next steps
 
-- One company, one historical filing and two six-month periods.
+- AI filing research supports NVIDIA only. The validated calculation dashboard covers one historical filing and two six-month periods; the annual history is separate. Imported filings provide text research and comparison, not recalculated financial charts.
 - Curated cash-flow, profitability and EPS excerpts. Gross-margin drivers do not fully decompose operating-margin changes, and reported repurchases do not reconcile the full weighted-average diluted share change.
 - Source-ID checks confirm a source was returned, not that it supports every sentence. AI can still invent explanations or misstate relationships.
-- No stock prices, valuation, automatic new-filing analysis or scheduled checks. History is now stored locally in SQLite.
+- Stock prices are historical archives, not live quotes. There is no valuation model, automatic financial-chart update or scheduled SEC ingestion. Saved answers and notes remain tied to their original report.
 - No buy/sell recommendations. Signal supports investigation; its usefulness and repeat use remain to be tested.
 
-The 12-question baseline and matched ten-question rerun have been reviewed with Codex assistance; successes and failures are preserved in `evaluation/`. See `evaluation/baseline/review.json` and `evaluation/revision-1/review.json`. On the matched subset, numeric scores improved from 7/8 to 8/8, period/source scores from 7/9 to 9/9, and evidence/interpretation scores from 1/10 to 9/10. These are single-run development reviews, not independent human certification or held-out accuracy. Q07 remains flagged for overstatement; Q04/Q05 were not rerun. Broader retrieval, new-filing analysis and independent user evaluation remain future work.
+The 12-question baseline and matched ten-question rerun have been reviewed with Codex assistance; successes and failures are preserved in `evaluation/`. See `evaluation/baseline/review.json` and `evaluation/revision-1/review.json`. On the matched subset, numeric scores improved from 7/8 to 8/8, period/source scores from 7/9 to 9/9, and evidence/interpretation scores from 1/10 to 9/10. These are single-run development reviews, not independent human certification or held-out accuracy. Q07 remains flagged for overstatement; Q04/Q05 were not rerun. Full-filing retrieval and a manual newer-report workspace have since been added; they are outside those earlier scores. The expanded twelve-task run is retained and reviewed separately under `evaluation/full-workspace-12/`. Review of a real imported newer filing and independent user evaluation remain to be completed.
 
 ## AI assistance
 
 Developed interactively with Codex assistance for implementation, debugging, documentation and test design. Runtime explanations use Claude through MIT Parley. Yara selected the scope and reviewed live outputs; the repository documents remaining limitations rather than claiming full verification.
+
+## Verification of the connected local workflow
+
+A headless integration check exercises market observation → prepared question → mocked research → saved answer and sources → linked notebook note → reopen in a fresh app session. The model call is simulated, credentials are explicitly blocked, and a temporary SQLite database is used. This establishes workflow mechanics, not live answer quality. The twelve-task run above separately assesses live outputs.

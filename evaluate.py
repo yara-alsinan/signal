@@ -29,7 +29,7 @@ def capture(question_id, client):
     record = {"id": question_id, "question": QUESTIONS[question_id],
               "implementation_sha256": {
                   name: hashlib.sha256(Path(__file__).with_name(name).read_bytes()).hexdigest()
-                  for name in ("agent.py", "research_tools.py")},
+                  for name in ("agent.py", "research_tools.py", "filing_search.py", "compare_nvidia.py")},
               "review_status": "unreviewed", "scores": {
                   "numeric_correctness": None, "period_source_selection": None,
                   "evidence_support": None, "interpretation": None}}

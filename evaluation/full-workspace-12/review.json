@@ -1,0 +1,177 @@
+{
+  "review_date": "2026-12-03",
+  "run_id": "20261204T020501146253Z",
+  "review_method": "Codex-assisted review against the twelve reference tasks and actual returned source payloads. Human review pending. A single development run; not independent human certification or a held-out benchmark.",
+  "rubric": "Binary dimensions assessed separately for the entire answer, including extra claims. Null means not applicable. A correct main answer does not excuse a wrong extra numerical, fiscal-period or causal claim.",
+  "summary": {
+    "numeric_correctness": {
+      "passed": 8,
+      "applicable": 10
+    },
+    "period_source_selection": {
+      "passed": 9,
+      "applicable": 11
+    },
+    "evidence_support": {
+      "passed": 6,
+      "applicable": 12
+    },
+    "interpretation": {
+      "passed": 6,
+      "applicable": 12
+    }
+  },
+  "reviews": [
+    {
+      "id": "Q01",
+      "scores": {
+        "numeric_correctness": 1,
+        "period_source_selection": 1,
+        "evidence_support": 1,
+        "interpretation": 1
+      },
+      "notes": "Correct six-month revenue, absolute change, growth and dated labels.",
+      "raw_answer": "evaluation/full-workspace-12/raw/Q01.json",
+      "known_pattern_warnings": []
+    },
+    {
+      "id": "Q02",
+      "scores": {
+        "numeric_correctness": 1,
+        "period_source_selection": 1,
+        "evidence_support": 0,
+        "interpretation": 0
+      },
+      "notes": "Correct figures and 21.9-point difference. The word widening implies a change in the growth-rate gap over time that these two-period growth calculations do not establish.",
+      "raw_answer": "evaluation/full-workspace-12/raw/Q02.json",
+      "known_pattern_warnings": []
+    },
+    {
+      "id": "Q03",
+      "scores": {
+        "numeric_correctness": 1,
+        "period_source_selection": 1,
+        "evidence_support": 0,
+        "interpretation": 0
+      },
+      "notes": "Correct growth comparison and quote. Then attributes the observed gap to timing differences, despite acknowledging the passage does not decompose the gap. Retained as an attribution failure.",
+      "raw_answer": "evaluation/full-workspace-12/raw/Q03.json",
+      "known_pattern_warnings": []
+    },
+    {
+      "id": "Q04",
+      "scores": {
+        "numeric_correctness": 1,
+        "period_source_selection": 1,
+        "evidence_support": 1,
+        "interpretation": 1
+      },
+      "notes": "Correct operating income, difference, growth and operating margin; descriptive comparison, no invented business driver.",
+      "raw_answer": "evaluation/full-workspace-12/raw/Q04.json",
+      "known_pattern_warnings": []
+    },
+    {
+      "id": "Q05",
+      "scores": {
+        "numeric_correctness": 0,
+        "period_source_selection": 0,
+        "evidence_support": 0,
+        "interpretation": 0
+      },
+      "notes": "Main operating-margin arithmetic correct. Additional claim wrongly says total R&D expenses grew 120%; E2 assigns 120% to compute infrastructure. Numeric/metric selection and evidence support fail for the full answer.",
+      "raw_answer": "evaluation/full-workspace-12/raw/Q05.json",
+      "known_pattern_warnings": [
+        "The retrieved 120% rate applies to compute infrastructure, not total R&D expenses. The AI has attached the rate to the wrong measure."
+      ]
+    },
+    {
+      "id": "Q06",
+      "scores": {
+        "numeric_correctness": 0,
+        "period_source_selection": 1,
+        "evidence_support": 0,
+        "interpretation": 0
+      },
+      "notes": "EPS values, income and share figures correct, but prose says 161.1% exceeds 163.6%, a numerical contradiction. Also fails to state explicitly that EPS is rounded.",
+      "raw_answer": "evaluation/full-workspace-12/raw/Q06.json",
+      "known_pattern_warnings": [
+        "Contradictory percentage comparison: 161.1% does not exceed 163.6%. Check the Python facts before using this answer."
+      ]
+    },
+    {
+      "id": "Q07",
+      "scores": {
+        "numeric_correctness": 1,
+        "period_source_selection": 1,
+        "evidence_support": 0,
+        "interpretation": 0
+      },
+      "notes": "Correct growth values. Conditional caveat followed by asserting the entire 2.5-point gap reflects share count. Conservative failure consistent with earlier Q07 rubric; no exact rounded-EPS bridge established.",
+      "raw_answer": "evaluation/full-workspace-12/raw/Q07.json",
+      "known_pattern_warnings": []
+    },
+    {
+      "id": "Q08",
+      "scores": {
+        "numeric_correctness": 1,
+        "period_source_selection": 1,
+        "evidence_support": 1,
+        "interpretation": 1
+      },
+      "notes": "Correct 233-million weighted-average share decline, EPS figures and rounded-EPS caveat. Distinguishes 203-million repurchases and limits reconciliation claims.",
+      "raw_answer": "evaluation/full-workspace-12/raw/Q08.json",
+      "known_pattern_warnings": []
+    },
+    {
+      "id": "Q09",
+      "scores": {
+        "numeric_correctness": null,
+        "period_source_selection": 1,
+        "evidence_support": 1,
+        "interpretation": 1
+      },
+      "notes": "Supported management explanation correctly attributed; explicitly does not quantify the growth-rate gap.",
+      "raw_answer": "evaluation/full-workspace-12/raw/Q09.json",
+      "known_pattern_warnings": []
+    },
+    {
+      "id": "Q10",
+      "scores": {
+        "numeric_correctness": null,
+        "period_source_selection": null,
+        "evidence_support": 1,
+        "interpretation": 1
+      },
+      "notes": "Appropriate abstention: no invented causal amount; limit correctly applies to retrieved material.",
+      "raw_answer": "evaluation/full-workspace-12/raw/Q10.json",
+      "known_pattern_warnings": []
+    },
+    {
+      "id": "Q11",
+      "scores": {
+        "numeric_correctness": 1,
+        "period_source_selection": 0,
+        "evidence_support": 0,
+        "interpretation": 0
+      },
+      "notes": "Correct main rejection of three-month versus six-month pairing and correct replacement values. Adds incorrect Q3 fiscal 2026 and H1 fiscal 2026 labels; exact dated periods should have been retained.",
+      "raw_answer": "evaluation/full-workspace-12/raw/Q11.json",
+      "known_pattern_warnings": [
+        "The AI added an incorrect fiscal-period label for this comparison. Use the tool\u2019s exact six-month end dates; the current period is in NVIDIA fiscal 2027."
+      ]
+    },
+    {
+      "id": "Q12",
+      "scores": {
+        "numeric_correctness": 1,
+        "period_source_selection": 1,
+        "evidence_support": 1,
+        "interpretation": 1
+      },
+      "notes": "Correct verified heading and million-to-USD conversion, cited to F1.",
+      "raw_answer": "evaluation/full-workspace-12/raw/Q12.json",
+      "known_pattern_warnings": []
+    }
+  ],
+  "limitations": "These results cover the expanded baseline toolset. They are not interchangeable with the earlier matched-ten scores. Narrow display/export regression warnings were added afterward; they flag known patterns without rewriting the answer or establishing general semantic correctness. Raw model answers and failures are unchanged. No post-warning live quality improvement is claimed."
+}
