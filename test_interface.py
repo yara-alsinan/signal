@@ -65,7 +65,7 @@ class InterfaceTests(unittest.TestCase):
         with patch("parley_client.load_local_key", side_effect=AssertionError("Credential access forbidden")) as key:
             app = AppTest.from_file(str(Path(__file__).with_name("app.py"))).run(timeout=20)
             self.assertEqual(len(app.exception), 0)
-            self.assertEqual(len(app.metric), 3)
+            self.assertEqual(len(app.metric), 6)
             self.assertEqual(app.metric[0].value, "$177.8B")
             app.selectbox[0].select("Earnings per share").run()
             self.assertEqual(len(app.exception), 0)

@@ -1,0 +1,13 @@
+{
+  "review_method": "Codex-assisted development review of a user-run live answer and exact saved source excerpts. Not an independent expert review.",
+  "model_requests": 3,
+  "total_tokens": 12355,
+  "retrieval_result": "Full-filing searches returned relevant customer concentration and risk excerpts with valid source locators.",
+  "issues": [
+    "Reported concentration percentages were labeled Calculated Findings although the financial tool was not used.",
+    "Some unknowns claimed absence from the whole filing; the inspected excerpts establish only a retrieval limit.",
+    "The forward-looking disclaimer is not proof that demand forecasts are absent elsewhere."
+  ],
+  "changes": "Prompt distinguishes reported disclosures from Python calculations and narrows absence claims to retrieved excerpts.",
+  "retest_status": "These prompt revisions have offline checks but no new live model answer has been reviewed."
+}

@@ -520,5 +520,412 @@
         "model_requests": 2
       }
     }
-  ]
+  ],
+  "charts": {
+    "cash_conversion_percent": {
+      "prior": 47.11084191399152,
+      "current": 41.8478719276641
+    },
+    "cash_conversion_change_pp": -5.26296998632742,
+    "cash_gap_pp": 21.87874409075738,
+    "business": [
+      {
+        "Period": "Six months ended 2025-07-27",
+        "Revenue ($B)": 90.805,
+        "Operating cash flow ($B)": 42.779
+      },
+      {
+        "Period": "Six months ended 2026-07-26",
+        "Revenue ($B)": 177.837,
+        "Operating cash flow ($B)": 74.421
+      }
+    ],
+    "profitability": [
+      {
+        "Period": "Six months ended 2025-07-27",
+        "Operating margin (%)": 55.14894554264633,
+        "Cash flow / revenue (%)": 47.11084191399152
+      },
+      {
+        "Period": "Six months ended 2026-07-26",
+        "Operating margin (%)": 65.94240793535654,
+        "Cash flow / revenue (%)": 41.8478719276641
+      }
+    ],
+    "per_share": [
+      {
+        "Period": "Six months ended 2025-07-27",
+        "Diluted EPS ($/share)": 1.84,
+        "Weighted-average diluted shares (B)": 24.571
+      },
+      {
+        "Period": "Six months ended 2026-07-26",
+        "Diluted EPS ($/share)": 4.85,
+        "Weighted-average diluted shares (B)": 24.338
+      }
+    ],
+    "growth": [
+      {
+        "Measure": "Revenue",
+        "Growth (%)": 95.84494245911569
+      },
+      {
+        "Measure": "Operating cash flow",
+        "Growth (%)": 73.9661983683583
+      },
+      {
+        "Measure": "Operating income",
+        "Growth (%)": 134.17468748751946
+      },
+      {
+        "Measure": "Net income",
+        "Growth (%)": 161.10140053543375
+      },
+      {
+        "Measure": "Diluted EPS",
+        "Growth (%)": 163.58695652173913
+      }
+    ]
+  },
+  "filing_search": {
+    "sha256": "c62f468da4e16606e3b364351484ea3e4d7e8f7c12259061392548f2114330f1",
+    "characters": 174497,
+    "filename": "filing.txt"
+  },
+  "annual_history": {
+    "as_of": "2026-08-26",
+    "rows": [
+      {
+        "Period end": "2019-01-27",
+        "Period start": "2018-01-29",
+        "Period days": 364,
+        "sources": {
+          "Revenue": {
+            "value": 11716000000,
+            "filed": "2021-02-26",
+            "accession": "0001045810-21-000010",
+            "tag": "RevenueFromContractWithCustomerExcludingAssessedTax",
+            "unit": "USD"
+          },
+          "Operating cash flow": {
+            "value": 3743000000,
+            "filed": "2021-02-26",
+            "accession": "0001045810-21-000010",
+            "tag": "NetCashProvidedByUsedInOperatingActivities",
+            "unit": "USD"
+          },
+          "Operating income": {
+            "value": 3804000000,
+            "filed": "2021-02-26",
+            "accession": "0001045810-21-000010",
+            "tag": "OperatingIncomeLoss",
+            "unit": "USD"
+          },
+          "Net income": {
+            "value": 4141000000,
+            "filed": "2021-02-26",
+            "accession": "0001045810-21-000010",
+            "tag": "NetIncomeLoss",
+            "unit": "USD"
+          }
+        },
+        "Revenue": 11716000000,
+        "Operating cash flow": 3743000000,
+        "Operating income": 3804000000,
+        "Net income": 4141000000,
+        "Operating margin (%)": 32.46841925571868,
+        "Cash flow / revenue (%)": 31.947763741891432
+      },
+      {
+        "Period end": "2020-01-26",
+        "Period start": "2019-01-28",
+        "Period days": 364,
+        "sources": {
+          "Revenue": {
+            "value": 10918000000,
+            "filed": "2022-03-18",
+            "accession": "0001045810-22-000036",
+            "tag": "Revenues",
+            "unit": "USD"
+          },
+          "Operating cash flow": {
+            "value": 4761000000,
+            "filed": "2022-03-18",
+            "accession": "0001045810-22-000036",
+            "tag": "NetCashProvidedByUsedInOperatingActivities",
+            "unit": "USD"
+          },
+          "Operating income": {
+            "value": 2846000000,
+            "filed": "2022-03-18",
+            "accession": "0001045810-22-000036",
+            "tag": "OperatingIncomeLoss",
+            "unit": "USD"
+          },
+          "Net income": {
+            "value": 2796000000,
+            "filed": "2022-03-18",
+            "accession": "0001045810-22-000036",
+            "tag": "NetIncomeLoss",
+            "unit": "USD"
+          }
+        },
+        "Revenue": 10918000000,
+        "Operating cash flow": 4761000000,
+        "Operating income": 2846000000,
+        "Net income": 2796000000,
+        "Operating margin (%)": 26.06704524638212,
+        "Cash flow / revenue (%)": 43.606887708371495
+      },
+      {
+        "Period end": "2021-01-31",
+        "Period start": "2020-01-27",
+        "Period days": 371,
+        "sources": {
+          "Revenue": {
+            "value": 16675000000,
+            "filed": "2023-02-24",
+            "accession": "0001045810-23-000017",
+            "tag": "Revenues",
+            "unit": "USD"
+          },
+          "Operating cash flow": {
+            "value": 5822000000,
+            "filed": "2023-02-24",
+            "accession": "0001045810-23-000017",
+            "tag": "NetCashProvidedByUsedInOperatingActivities",
+            "unit": "USD"
+          },
+          "Operating income": {
+            "value": 4532000000,
+            "filed": "2023-02-24",
+            "accession": "0001045810-23-000017",
+            "tag": "OperatingIncomeLoss",
+            "unit": "USD"
+          },
+          "Net income": {
+            "value": 4332000000,
+            "filed": "2023-02-24",
+            "accession": "0001045810-23-000017",
+            "tag": "NetIncomeLoss",
+            "unit": "USD"
+          }
+        },
+        "Revenue": 16675000000,
+        "Operating cash flow": 5822000000,
+        "Operating income": 4532000000,
+        "Net income": 4332000000,
+        "Operating margin (%)": 27.178410794602698,
+        "Cash flow / revenue (%)": 34.91454272863568
+      },
+      {
+        "Period end": "2022-01-30",
+        "Period start": "2021-02-01",
+        "Period days": 364,
+        "sources": {
+          "Revenue": {
+            "value": 26914000000,
+            "filed": "2024-02-21",
+            "accession": "0001045810-24-000029",
+            "tag": "Revenues",
+            "unit": "USD"
+          },
+          "Operating cash flow": {
+            "value": 9108000000,
+            "filed": "2024-02-21",
+            "accession": "0001045810-24-000029",
+            "tag": "NetCashProvidedByUsedInOperatingActivities",
+            "unit": "USD"
+          },
+          "Operating income": {
+            "value": 10041000000,
+            "filed": "2024-02-21",
+            "accession": "0001045810-24-000029",
+            "tag": "OperatingIncomeLoss",
+            "unit": "USD"
+          },
+          "Net income": {
+            "value": 9752000000,
+            "filed": "2024-02-21",
+            "accession": "0001045810-24-000029",
+            "tag": "NetIncomeLoss",
+            "unit": "USD"
+          }
+        },
+        "Revenue": 26914000000,
+        "Operating cash flow": 9108000000,
+        "Operating income": 10041000000,
+        "Net income": 9752000000,
+        "Operating margin (%)": 37.307720888756776,
+        "Cash flow / revenue (%)": 33.84112357880657
+      },
+      {
+        "Period end": "2023-01-29",
+        "Period start": "2022-01-31",
+        "Period days": 364,
+        "sources": {
+          "Revenue": {
+            "value": 26974000000,
+            "filed": "2025-02-26",
+            "accession": "0001045810-25-000023",
+            "tag": "Revenues",
+            "unit": "USD"
+          },
+          "Operating cash flow": {
+            "value": 5641000000,
+            "filed": "2025-02-26",
+            "accession": "0001045810-25-000023",
+            "tag": "NetCashProvidedByUsedInOperatingActivities",
+            "unit": "USD"
+          },
+          "Operating income": {
+            "value": 4224000000,
+            "filed": "2025-02-26",
+            "accession": "0001045810-25-000023",
+            "tag": "OperatingIncomeLoss",
+            "unit": "USD"
+          },
+          "Net income": {
+            "value": 4368000000,
+            "filed": "2025-02-26",
+            "accession": "0001045810-25-000023",
+            "tag": "NetIncomeLoss",
+            "unit": "USD"
+          }
+        },
+        "Revenue": 26974000000,
+        "Operating cash flow": 5641000000,
+        "Operating income": 4224000000,
+        "Net income": 4368000000,
+        "Operating margin (%)": 15.65952398606065,
+        "Cash flow / revenue (%)": 20.912730777786017
+      },
+      {
+        "Period end": "2024-01-28",
+        "Period start": "2023-01-30",
+        "Period days": 364,
+        "sources": {
+          "Revenue": {
+            "value": 60922000000,
+            "filed": "2026-02-25",
+            "accession": "0001045810-26-000021",
+            "tag": "Revenues",
+            "unit": "USD"
+          },
+          "Operating cash flow": {
+            "value": 28090000000,
+            "filed": "2026-02-25",
+            "accession": "0001045810-26-000021",
+            "tag": "NetCashProvidedByUsedInOperatingActivities",
+            "unit": "USD"
+          },
+          "Operating income": {
+            "value": 32972000000,
+            "filed": "2026-02-25",
+            "accession": "0001045810-26-000021",
+            "tag": "OperatingIncomeLoss",
+            "unit": "USD"
+          },
+          "Net income": {
+            "value": 29760000000,
+            "filed": "2026-02-25",
+            "accession": "0001045810-26-000021",
+            "tag": "NetIncomeLoss",
+            "unit": "USD"
+          }
+        },
+        "Revenue": 60922000000,
+        "Operating cash flow": 28090000000,
+        "Operating income": 32972000000,
+        "Net income": 29760000000,
+        "Operating margin (%)": 54.121663766783755,
+        "Cash flow / revenue (%)": 46.10813827517153
+      },
+      {
+        "Period end": "2025-01-26",
+        "Period start": "2024-01-29",
+        "Period days": 364,
+        "sources": {
+          "Revenue": {
+            "value": 130497000000,
+            "filed": "2026-02-25",
+            "accession": "0001045810-26-000021",
+            "tag": "Revenues",
+            "unit": "USD"
+          },
+          "Operating cash flow": {
+            "value": 64089000000,
+            "filed": "2026-02-25",
+            "accession": "0001045810-26-000021",
+            "tag": "NetCashProvidedByUsedInOperatingActivities",
+            "unit": "USD"
+          },
+          "Operating income": {
+            "value": 81453000000,
+            "filed": "2026-02-25",
+            "accession": "0001045810-26-000021",
+            "tag": "OperatingIncomeLoss",
+            "unit": "USD"
+          },
+          "Net income": {
+            "value": 72880000000,
+            "filed": "2026-02-25",
+            "accession": "0001045810-26-000021",
+            "tag": "NetIncomeLoss",
+            "unit": "USD"
+          }
+        },
+        "Revenue": 130497000000,
+        "Operating cash flow": 64089000000,
+        "Operating income": 81453000000,
+        "Net income": 72880000000,
+        "Operating margin (%)": 62.417526839697466,
+        "Cash flow / revenue (%)": 49.11147382698453
+      },
+      {
+        "Period end": "2026-01-25",
+        "Period start": "2025-01-27",
+        "Period days": 364,
+        "sources": {
+          "Revenue": {
+            "value": 215938000000,
+            "filed": "2026-02-25",
+            "accession": "0001045810-26-000021",
+            "tag": "Revenues",
+            "unit": "USD"
+          },
+          "Operating cash flow": {
+            "value": 102718000000,
+            "filed": "2026-02-25",
+            "accession": "0001045810-26-000021",
+            "tag": "NetCashProvidedByUsedInOperatingActivities",
+            "unit": "USD"
+          },
+          "Operating income": {
+            "value": 130387000000,
+            "filed": "2026-02-25",
+            "accession": "0001045810-26-000021",
+            "tag": "OperatingIncomeLoss",
+            "unit": "USD"
+          },
+          "Net income": {
+            "value": 120067000000,
+            "filed": "2026-02-25",
+            "accession": "0001045810-26-000021",
+            "tag": "NetIncomeLoss",
+            "unit": "USD"
+          }
+        },
+        "Revenue": 215938000000,
+        "Operating cash flow": 102718000000,
+        "Operating income": 130387000000,
+        "Net income": 120067000000,
+        "Operating margin (%)": 60.38168363141272,
+        "Cash flow / revenue (%)": 47.56828348877919
+      }
+    ],
+    "period_basis": "Annual periods, 330\u2013380 days; distinct six-month comparisons are shown separately.",
+    "selection_method": "Latest 10-K observation for each exact period and metric available on or before the as-of date. Prior years may reflect subsequently reported comparative values.",
+    "limitations": "No daily prices, derived quarters or missing-value estimates. Fiscal years can differ by a week. Historical EPS is omitted because split-adjusted comparability needs separate validation."
+  }
 }

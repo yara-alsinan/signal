@@ -11,6 +11,13 @@ from agent import run_research, DEFAULT_QUESTION
 from parley_client import ParleyClient, ParleyError
 from research_tools import get_financial_comparison
 from fact_display import comparison_rows
+from filing_search import search_filing
+from research_brief import brief_html
+from dashboard_data import chart_data
+from filing_workspace import list_reports, load_report
+from workspace_ui import render_annual_history, render_notebook, render_filing_workspace
+from compare_nvidia import ACCESSION
+from market_ui import render_market_context
 
 st.set_page_config(page_title="Signal | Company research", page_icon="◈", layout="wide")
 st.markdown("""<style>
@@ -29,14 +36,14 @@ with st.sidebar:
     st.divider()
     st.markdown("**Company**\n\nNVIDIA · NVDA")
     st.markdown("**Coverage**\n\nSix months ended July 26, 2026 versus July 27, 2025")
-    st.caption("Historical snapshot · filed August 26, 2026. No live refresh yet.")
+    st.caption("Historical filing · August 26, 2026. New questions search this saved report; newer filings are not activated.")
     st.divider()
-    st.markdown("**How research works**\n\n1. Choose a question\n2. The agent selects tools\n3. Inspect the answer and evidence")
+    st.markdown("**How research works**\n\n1. Choose a question\n2. The agent selects tools\n3. Inspect and export the answer and evidence")
     st.caption("AI: Claude Haiku 4.5 via MIT Parley. Each Research click uses API credits. No requests occur just from opening this page.")
 
 st.markdown('<div class="eyebrow">COMPANY RESEARCH, WITH EVIDENCE</div>', unsafe_allow_html=True)
 st.markdown('<div class="hero">Follow the changes.</div>', unsafe_allow_html=True)
-st.markdown('<div class="subtitle">Understand what changed at NVIDIA—and inspect the evidence behind it.</div>', unsafe_allow_html=True)
+st.markdown('<div class="subtitle">Connect market context, filing evidence, and the research questions worth revisiting.</div>', unsafe_allow_html=True)
 
 try:
     figures = get_financial_comparison()
@@ -54,6 +61,59 @@ cols[2].metric("Operating margin", "%.1f%%" % figures["operating_margin_percent"
                "%+.1f percentage points" % figures["operating_margin_change_percentage_points"], delta_color="off")
 st.caption("Calculated in Python from the saved SEC company-facts snapshot. Percentage changes use unrounded figures.")
 
+extra = st.columns(3)
+extra[0].metric("Net income · six months", "$%.1fB" % (metrics["Net income"]["current"] / 1e9),
+                "%+.1f%% year over year" % metrics["Net income"]["growth_percent"], delta_color="off")
+extra[1].metric("Diluted GAAP EPS", "$%.2f" % metrics["Diluted EPS"]["current"],
+                "%+.1f%% · rounded reported EPS" % metrics["Diluted EPS"]["growth_percent"], delta_color="off")
+extra[2].metric("Weighted-average diluted shares", "%.3fB" % (metrics["Diluted weighted-average shares"]["current"] / 1e9),
+                "%+.0f million shares" % ((metrics["Diluted weighted-average shares"]["current"] - metrics["Diluted weighted-average shares"]["prior"]) / 1e6), delta_color="off")
+visuals = chart_data(figures)
+st.subheader("Financial picture")
+st.caption("Two comparable six-month observations, not a stock-price or quarterly time series. Hover over charts to inspect values.")
+business_tab, margin_tab, eps_tab = st.tabs(["Business growth", "Profitability and cash", "Per-share performance"])
+with business_tab:
+    left, right = st.columns(2)
+    with left:
+        st.markdown("**Sales and cash generation**")
+        st.bar_chart(visuals["business"], x="Period", y=["Revenue ($B)", "Operating cash flow ($B)"], stack=False,
+                     y_label="USD billions", height=300, alt="Revenue and operating cash flow in the two supported six-month periods")
+    with right:
+        st.markdown("**Year-over-year growth**")
+        st.bar_chart(visuals["growth"], x="Measure", y="Growth (%)", horizontal=True, height=300,
+                     alt="Year-over-year growth of revenue, operating cash flow, income and reported diluted EPS")
+with margin_tab:
+    left, right = st.columns(2)
+    with left:
+        st.markdown("**Operating margin**")
+        st.bar_chart(visuals["profitability"], x="Period", y="Operating margin (%)", y_label="Percent", height=300,
+                     alt="Operating margin increased between the supported six-month periods")
+    with right:
+        st.markdown("**Operating cash flow / revenue**")
+        st.bar_chart(visuals["profitability"], x="Period", y="Cash flow / revenue (%)", y_label="Percent", height=300,
+                     alt="Operating cash flow as a percentage of revenue for each six-month period")
+        st.caption("A descriptive ratio, not a score of earnings quality or a causal explanation. Timing and working capital can affect it.")
+with eps_tab:
+    left, right = st.columns(2)
+    with left:
+        st.markdown("**Diluted GAAP EPS**")
+        st.bar_chart(visuals["per_share"], x="Period", y="Diluted EPS ($/share)", y_label="USD per share", height=300,
+                     alt="Reported rounded diluted EPS for the two six-month periods")
+    with right:
+        st.markdown("**Weighted-average diluted shares**")
+        st.bar_chart(visuals["per_share"], x="Period", y="Weighted-average diluted shares (B)", y_label="Billions of shares", height=300,
+                     alt="Weighted-average diluted shares decreased by 233 million year over year")
+    st.caption("Rounded reported EPS and changing weighted-average shares do not establish a complete EPS-growth reconciliation.")
+with st.container(border=True):
+    st.markdown("**Change monitor · descriptive signals to investigate**")
+    st.write("Revenue growth exceeded cash-flow growth by %.1f percentage points. Operating margin changed %+.1f points. Cash flow / revenue changed %+.1f points." %
+             (visuals["cash_gap_pp"], figures["operating_margin_change_percentage_points"], visuals["cash_conversion_change_pp"]))
+    st.caption("These are calculated observations. Evidence is needed to explain them; they are not investment recommendations.")
+
+render_annual_history()
+render_market_context()
+reports = list_reports()
+report_labels = {r["accession"]: "%s · filed %s · report period %s" % (r["form"],r["filed"],r["report_date"]) for r in reports}
 st.markdown("### What would you like to investigate?")
 questions = {
     "Cash flow versus revenue": DEFAULT_QUESTION,
@@ -65,9 +125,19 @@ questions = {
 with st.form("research"):
     selected = st.selectbox("Research focus", list(questions))
     st.write(questions[selected])
-    submitted = st.form_submit_button("Research NVIDIA", type="primary")
+    selected_report = st.selectbox("Filing to research", list(report_labels), index=list(report_labels).index(ACCESSION),
+                                   format_func=lambda value:report_labels[value], key="research_filing")
+    st.caption("Dashboard charts remain the validated baseline. Imported reports change the evidence workspace; their research does not use the baseline calculation tool.")
+    custom_question = st.text_area("Or ask your own question", key="custom_question", max_chars=1200,
+                                   placeholder="What does NVIDIA disclose about dependence on major customers?",
+                                   help="A typed question takes priority over the preset. The agent can search the full saved filing; each research request uses Parley credits.")
+    submitted = st.form_submit_button("Research NVIDIA", type="primary", key="run_research")
 
+if submitted and custom_question and len(custom_question.strip()) < 3:
+    st.error("Please enter a question of at least three characters.")
+    submitted = False
 if submitted:
+    active_question = custom_question.strip() if custom_question and custom_question.strip() else questions[selected]
     st.session_state.pop("research_result", None)
     st.session_state.pop("research_question", None)
     with st.status("Researching the filing…", expanded=True) as status:
@@ -75,18 +145,22 @@ if submitted:
             labels = {"get_financial_comparison": "Checking financial figures and calculated changes",
                       "get_cash_flow_evidence": "Retrieving the curated management passage"}
             labels["get_topic_evidence"] = "Retrieving topic-specific filing excerpts"
-            result = run_research(questions[selected], ParleyClient(),
-                                  lambda name: st.write(labels.get(name, "Unsupported tool requested")))
+            labels["search_filing"] = "Searching the full saved filing for relevant passages"
+            workspace = load_report(selected_report) if selected_report != ACCESSION else None
+            result = run_research(active_question, ParleyClient(),
+                                  lambda name: st.write(labels.get(name, "Unsupported tool requested")), workspace=workspace)
         except (ParleyError, ValueError, OSError):
             status.update(label="Research could not be completed", state="error")
             st.error("Check local Parley access and retry when ready. No automatic retry was made; incomplete requests may still use credits. Credentials and raw errors are hidden.")
         else:
             st.session_state["research_result"] = result
-            st.session_state["research_question"] = questions[selected]
+            st.session_state["research_question"] = active_question
             st.session_state.pop("history_metadata", None)
+            st.session_state.pop("research_saved_at", None)
             try:
-                record_id = save_research(questions[selected], result)
+                record_id = save_research(active_question, result)
                 st.session_state["saved_record_id"] = record_id
+                st.session_state["research_saved_at"] = load_research(record_id)["created_at"]
             except (sqlite3.Error, ValueError, OSError):
                 st.warning("The answer is available below, but could not be saved to local history.")
             status.update(label="Research ready · inspect the evidence below", state="complete", expanded=False)
@@ -115,20 +189,18 @@ if "research_result" in st.session_state:
     if st.session_state.get("history_metadata"):
         saved = st.session_state["history_metadata"]
         st.caption("Reopened from local history · saved %s · review status: %s" % (saved["created_at"], saved["review_status"]))
-    st.caption("Research filing: August 26, 2026 · historical snapshot. Reopening does not update this answer to newer data.")
-    with st.container(border=True):
-        st.subheader("Python-calculated facts")
-        st.caption("These values are formatted directly from the financial tool's output, independently of the AI explanation.")
-        financial_source = result["sources"].get("F1")
-        if financial_source:
-            st.table(comparison_rows(financial_source), alt="NVIDIA six-month financial comparison calculated in Python")
+    context = result.get("filing_context", {"filed":"2026-08-26","accession":ACCESSION})
+    st.caption("Research filing: %s · accession %s. Saved answers do not update automatically." % (context["filed"],context["accession"]))
+    financial_source = result["sources"].get("F1")
+    if financial_source:
+        with st.container(border=True):
+            st.subheader("Python-calculated facts")
+            st.caption("Formatted from the calculation tool, independently of the AI explanation.")
+            st.table(comparison_rows(financial_source), alt="NVIDIA financial comparison calculated in Python")
             shares = financial_source["metrics"]["Diluted weighted-average shares"]
-            # Older session results contain the original values but not newer derived fields.
             share_change_millions = (shares["current"] - shares["prior"]) / 1e6
             st.caption("Weighted-average diluted share change: %+.0f million shares. EPS growth uses reported rounded EPS." % share_change_millions)
-            st.markdown("[F1 · Open the SEC filing](%s)" % financial_source["source_url"])
-        else:
-            st.info("The agent did not retrieve the financial tool for this answer.")
+            st.markdown("[F1 · Open SEC filing](%s)" % financial_source["source_url"])
     st.subheader("AI interpretation and evidence limits")
     st.caption("Generated by Claude from the retrieved tool results. Interpretations may contain unsupported claims; check the evidence below.")
     st.markdown(result["answer"])
@@ -144,6 +216,38 @@ if "research_result" in st.session_state:
                          "operating_margin_percent": source["operating_margin_percent"]})
             st.caption(source["limitation"])
     st.caption("%d model requests · %d tokens reported · Source IDs checked; claim accuracy still requires review." % (result["model_requests"], result["total_tokens"]))
+    saved_at = st.session_state.get("history_metadata", {}).get("created_at") or st.session_state.get("research_saved_at")
+    st.download_button("Download research brief", brief_html(st.session_state["research_question"], result, saved_at),
+                       file_name="Signal-NVIDIA-Research-Brief.html", mime="text/html", key="download_brief", on_click="ignore",
+                       help="Includes the original answer, calculation table when retrieved, source quotations and limits. Open the HTML in a browser and print to PDF if needed.")
+
+st.divider()
+st.subheader("Evidence explorer")
+st.caption("Search across the full saved filing without using AI credits. Candidate passages are ranked by word relevance, not confidence. Search does not update the filing.")
+with st.form("filing_search"):
+    evidence_filing = st.selectbox("Evidence filing", list(report_labels), index=list(report_labels).index(ACCESSION),
+                                   format_func=lambda value:report_labels[value], key="evidence_filing")
+    query = st.text_input("Search the filing", key="filing_query", max_chars=400,
+                          placeholder="Customer concentration, export restrictions, supply commitments…")
+    searched = st.form_submit_button("Search filing evidence", key="search_evidence")
+if searched:
+    try:
+        st.session_state["evidence_search"] = search_filing(query, document=load_report(evidence_filing) if evidence_filing != ACCESSION else None)
+    except (ValueError, OSError, KeyError, TypeError):
+        st.session_state.pop("evidence_search", None)
+        st.error("Enter a topic of 3–400 characters. The saved filing must match its validated source hash.")
+if st.session_state.get("evidence_search"):
+    search = st.session_state["evidence_search"]
+    st.caption("Searched %s characters · filed %s · query: %s" % (format(search["searched_characters"], ","),search["filed"],search["query"]))
+    if not search["matches"]:
+        st.info("No matching passages for this query. Try different topic words; this does not establish that the filing lacks relevant information.")
+    for rank, passage in enumerate(search["matches"], 1):
+        with st.expander("Match %d · [%s]" % (rank, passage["source_id"]), expanded=rank == 1):
+            st.write(passage["quote"])
+            st.markdown("[Open SEC filing](%s)" % passage["source_url"])
+            st.caption("Exact text location: %d–%d · matched words: %s" % (passage["locator"]["start"], passage["locator"]["end"], ", ".join(passage["matched_terms"])))
+            st.caption(passage["limitation"])
+
 
 st.divider()
 st.subheader("Check for newer filings")
@@ -188,5 +292,8 @@ except (sqlite3.Error, OSError, ValueError, KeyError, TypeError):
 
 with st.expander("Understand the measures and current coverage"):
     st.write(figures["learning_note"])
-    st.write("This prototype covers one company and two six-month periods. Evidence tools retrieve curated cash-flow, profitability and EPS excerpts; they do not search the entire filing or establish complete causal decompositions. No stock prices, automatic new-filing analysis, or buy/sell recommendations are included. Research is saved locally in SQLite with its original sources; it is not automatically updated or marked verified.")
+    st.write("This prototype covers one company and two six-month periods. Evidence tools retrieve curated excerpts and search the full saved filing using lexical ranking. Retrieved excerpts do not establish complete causal decompositions, and relevant passages may be missed. A separate historical Stock Sense market archive is available. Imported reports can be researched, but baseline financial charts do not automatically refresh. No buy/sell recommendations are included. Research is saved locally in SQLite with its original sources; it is not automatically updated or marked verified.")
     st.markdown("[Financial source: NVIDIA SEC filing](%s)" % figures["source_url"])
+
+render_notebook()
+render_filing_workspace()

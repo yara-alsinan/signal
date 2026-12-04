@@ -6,13 +6,46 @@ Signal helps individuals identify financial changes worth investigating and insp
 
 Built by Yara Alsinan for MIT 1.125. Final pilot updated December 3, 2026. Final presentation below; midpoint video retained as an archive.
 
+## Product direction: from market move to a continuing investigation
+
+Signal connects a historical market observation to company filing evidence, a research question, and the next filing review. Its purpose is an inspectable research record that can be revisited, rather than an unrestricted finance chatbot. The filing workspace currently supports NVIDIA only. Commercial value and analyst adoption have not been established.
+
+### New research workspace
+
+- **Ask your own question:** Claude can select a BM25 search tool that ranks exact excerpts across the full saved filing. Excerpts retain source IDs, source hashes, filing dates and text offsets. Ranking is not semantic verification or proof that every explanatory claim is supported.
+- **Evidence explorer:** search the full report without any model request. The website and Python retrieval implementations were checked against the same queries.
+- **Financial picture:** six metric cards, business/margin/per-share views, a descriptive change monitor and eight annual fiscal periods. Annual observations are selected by exact period and latest available filing as of August 26, 2026. Missing values are not estimated; historical EPS is omitted pending split-adjustment validation.
+- **Stock Sense market context:** the original 33-company archive, January 4, 2021–September 18, 2026, with a price explorer, indexed peer comparisons, sectors, return/drawdown map, historical dip flags and retrospective 21-trading-day outcomes. These are historical prices, not live quotes or predictions. Market archive dates are distinct from filing dates. Methodology and corporate-action treatment are inherited, not independently revalidated for commercial use.
+- **Research notebook:** a question, working hypothesis, supporting/contrary evidence, unknowns, next check and status, with revision history. The Python app stores notes in local SQLite and can link the original saved answer; the website stores notes only in the visitor's browser and supports JSON export. Neither version automatically verifies personal research notes.
+- **Newer-report ingestion:** download a newer NVIDIA report from SEC or import its HTML/UTF-8 text together with NVIDIA submissions JSON. The app checks the company, accession metadata, form and report date, records hashes, and refuses to overwrite different text under an existing accession. Manual files are not independently authenticated against SEC.
+- **Selected-report research:** imported reports use their own search-only agent context. The baseline calculation tool is not offered, avoiding accidental substitution of old numbers. Saved answers and exported briefs retain the selected report's date and accession. Importing a report does not recalculate the baseline financial charts.
+- **Compare two filings:** inspect ranked excerpts for the same topic side by side and view candidate text differences. This is not full section alignment or verified disclosure-change detection: differences can arise from retrieval. No unsupported cross-period numerical growth is calculated.
+- **Research briefs:** download the answer, applicable Python table, source quotations and limitations as a printable HTML file.
+
+### Refresh and verification status
+
+The original **Check SEC filings** action refreshes metadata only. **Download and import from SEC** attempts a document download, and the manual import is a fallback. The direct SEC metadata request still returned HTTP 403 during this upgrade. No successful live newer-report download is claimed. Ingestion, selected-report isolation and comparison were tested with explicitly synthetic temporary fixtures; a real newer filing still needs a user-run/import review. Earlier saved research and the validated August baseline are preserved.
+
+A user-run live free-form customer-concentration question retrieved new full-report excerpts in three model requests. Its answer and issues are retained under `evaluation/full-filing-pilot/`. The prompt was subsequently tightened to distinguish reported disclosures from Python calculations and to limit absence claims to retrieved excerpts; those wording changes have not been live-retested. Earlier 12-task scores are not accuracy scores for this expanded toolset.
+
+### Run optional website checks
+
+The public site requires no build step. For code-only DOM checks (not visual browser verification), install a current Node.js/npm and run:
+
+```bash
+npm install
+npm run test:web
+```
+
+These checks use a simulated DOM and local assets without external network requests, desktop screenshots or browser control. Python tests remain separate: `python -m unittest discover -s . -p 'test_*.py'`.
+
 ## Public interactive demo
 
 [Open Signal in your browser](https://yara-alsinan.github.io/signal/)
 
-Hosted on GitHub Pages; no installation or API key is needed. The website presents four actual saved research answers, expandable source evidence, and financial figures exported from the Python calculation tool. It is clearly labeled as a recorded demo of the historical snapshot: it makes no model calls and does not update answers or data. The full Python application below supports new AI research, persistent local history and manual metadata checks.
+Hosted on GitHub Pages; no installation or API key is needed. The website includes historical financial charts, full-filing keyword search, a browser-local notebook, Stock Sense market context, and four actual saved AI answers. It is clearly labeled as a recorded demo of the historical snapshot: it makes no model calls and does not update answers or data. The full Python application below additionally supports new AI answers, persistent local history, a notebook linked to saved research, and newer-report import/comparison.
 
-The static site is in `docs/`; GitHub Pages publishes `main` → `/docs`. Its `data.json` contains only public financial inputs and saved research outputs, without credentials, request headers or private configuration. Public visitors do not share a writable SQLite history. Updating the Python app does not automatically regenerate these recorded demo assets.
+The static site is in `docs/`; GitHub Pages publishes `main` → `/docs`. Its `data.json` contains only public financial inputs and saved research outputs, without credentials, request headers or private configuration. Public visitors do not share a writable SQLite history; browser notes are local to each visitor and are not synchronized. Updating the Python app does not automatically regenerate these recorded demo assets.
 
 ## Final video (3:45)
 
@@ -53,7 +86,7 @@ The revised walkthrough separates midpoint goals and completed progress from rem
 
 ## What works now
 
-- Streamlit interface with financial cards and five research options, including a supported management explanation and a question the retrieved passage cannot quantify.
+- Streamlit interface with financial charts, free-form questions and five research presets, including a supported management explanation and a question the retrieved passage cannot quantify.
 - Exact filing, period, company and unit selection from saved SEC company facts.
 - Python-calculated revenue, operating cash flow, operating income, net income, operating margin, EPS and diluted-share changes.
 - A bounded AI tool loop: the model selects read-only financial and evidence tools, then produces a cited explanation.
@@ -103,7 +136,7 @@ python agent.py
 ```text
 Streamlit question → agent loop → Claude via MIT Parley
                           ↕ model-selected read-only tools
-                  Python calculations / curated evidence
+                  Python calculations / curated excerpts / full-filing search
                           ↓
          Python facts + AI explanation + source inspection
 ```

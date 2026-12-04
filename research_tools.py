@@ -7,6 +7,7 @@ from datetime import date
 from compare_nvidia import ACCESSION, DATA_FILE, METRICS, PERIODS, growth_percent, select_fact
 from extract_evidence import OUTPUT as EVIDENCE_FILE, SOURCE, SOURCE_URL
 from learning_notes import REVENUE_VS_CASH_FLOW
+from filing_search import search_filing
 from pathlib import Path
 from typing import Any, Callable, TypedDict, NotRequired
 
@@ -138,6 +139,7 @@ FUNCTIONS: dict[str, Callable[..., dict[str, Any]]] = {
     "get_financial_comparison": get_financial_comparison,
     "get_cash_flow_evidence": get_cash_flow_evidence,
     "get_topic_evidence": get_topic_evidence,
+    "search_filing": search_filing,
 }
 TOOLS: list[dict[str, Any]] = [
     {"type": "function", "function": {
@@ -154,10 +156,20 @@ TOOLS.append({"type": "function", "function": {
     "parameters": {"type": "object", "properties": {"topic": {"type": "string", "enum": ["profitability", "eps"]}}, "required": ["topic"], "additionalProperties": False}}})
 
 
+TOOLS.append({"type": "function", "function": {
+    "name": "search_filing", "description": "Search the full saved historical NVIDIA filing for a focused topic query. Returns up to three ranked exact excerpts with source IDs, locators and hash. Use for questions beyond curated passages. Lexical relevance is not proof of support; no live web access.",
+    "parameters": {"type": "object", "properties": {"query": {"type": "string", "minLength": 3, "maxLength": 400}}, "required": ["query"], "additionalProperties": False}}})
+
+
 def execute_tool(name, arguments):
     if name not in FUNCTIONS:
         return {"error": "Unsupported tool. Only the listed research tools are permitted."}
     try:
+        if name == "search_filing":
+            parsed = json.loads(arguments)
+            if not isinstance(parsed, dict) or set(parsed) != {"query"}:
+                raise ValueError("Expected query only.")
+            return search_filing(parsed["query"])
         if name == "get_topic_evidence":
             parsed = json.loads(arguments)
             if not isinstance(parsed, dict) or set(parsed) != {"topic"}:

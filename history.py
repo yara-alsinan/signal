@@ -14,7 +14,7 @@ def save_research(question, result, db_path=None):
     path = Path(db_path or DB_PATH)
     # Save only research outputs, never the transport/client or arbitrary extra fields.
     payload = {key: result[key] for key in
-               ("answer", "sources", "trace", "total_tokens", "model_requests") if key in result}
+               ("answer", "sources", "trace", "total_tokens", "model_requests", "filing_context") if key in result}
     if not isinstance(payload.get("answer"), str) or not payload.get("sources"):
         raise ValueError("Only completed, sourced research can be saved.")
     encoded = json.dumps(payload, sort_keys=True)
